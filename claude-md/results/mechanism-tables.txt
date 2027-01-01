@@ -1,0 +1,46 @@
+model | setup | docs opened | searches | opened decisions.md | all needed docs found: runs, solved | not all found: runs, solved
+claude-sonnet-4-6 | nothing | 0.2 | 0.1 | 1 | 0, 0 | 36, 1
+claude-sonnet-4-6 | line | 3.1 | 0.6 | 17 | 0, 0 | 36, 5
+claude-sonnet-4-6 | file | 0.0 | 0.1 | 0 | 0, 0 | 36, 19
+claude-sonnet-5 | nothing | 0.8 | 1.0 | 0 | 0, 0 | 36, 0
+claude-sonnet-5 | line | 3.2 | 1.5 | 17 | 0, 0 | 36, 2
+claude-sonnet-5 | file | 0.8 | 0.9 | 2 | 1, 1 | 35, 15
+claude-sonnet-5-5 | nothing | 1.8 | 1.4 | 12 | 4, 4 | 32, 2
+claude-sonnet-5-5 | line | 6.1 | 1.2 | 36 | 14, 9 | 22, 5
+claude-sonnet-5-5 | file | 0.3 | 0.3 | 1 | 0, 0 | 36, 31
+claude-sonnet-5-6 | nothing | 8.6 | 2.1 | 36 | 35, 35 | 1, 1
+claude-sonnet-5-6 | line | 10.6 | 2.1 | 36 | 35, 35 | 1, 0
+claude-sonnet-5-6 | file | 5.8 | 1.9 | 27 | 27, 27 | 9, 9
+claude-sonnet-4-6 line, most read: [('glossary', 27), ('decisions', 17), ('', 15), ('finance/tax', 13), ('sales/test-orders', 10), ('onboarding', 9), ('operations/complaints', 5)]
+claude-sonnet-5 line, most read: [('glossary', 19), ('decisions', 17), ('operations/old-system', 15), ('sales/test-orders', 13), ('sales/samples', 11), ('finance/tax', 10), ('operations/complaints', 7)]
+claude-sonnet-5-5 line, most read: [('decisions', 36), ('glossary', 28), ('operations/old-system', 24), ('sales/samples', 16), ('sales/test-orders', 16), ('finance/tax', 14), ('finance/gift-cards', 13)]
+claude-sonnet-5-6 line, most read: [('decisions', 36), ('operations/old-system', 27), ('sales/test-orders', 25), ('finance/wholesale', 23), ('finance/gift-cards', 22), ('finance/month-end', 21), ('operations/complaints', 20)]
+
+Sonnet 4.6 after the sentence
+opened the glossary or decisions.md: 32 of 36
+other documents opened, number of runs: {0: 10, 1: 13, 2: 7, 3: 6}
+
+Runs with the file that failed only on old orders with a return, or only on the day with nothing but gift cards
+claude-sonnet-4-6 failed 17 | old orders with a return: 1 | gift cards in daily: 3
+claude-sonnet-5 failed 20 | old orders with a return: 5 | gift cards in daily: 2
+claude-sonnet-5-5 failed 5 | old orders with a return: 5 | gift cards in daily: 0
+claude-sonnet-5-6 failed 0 | old orders with a return: 0 | gift cards in daily: 0
+
+How Sonnet 5.6 came across the lawyer's rule without help: the call whose answer first showed it
+claude-sonnet-5-6_nothing_discount_1_low search {'pattern': '(?i)money off|reduc|rebate|price cut|voucher|sample|deposit|clearance|full price|wholesale|coupon'}
+claude-sonnet-5-6_nothing_discount_1_medium search {'pattern': '(?i)money off|reduc|rebate|voucher|gift|price before|off the|sample|deposit|wholesale|markdown|promo'}
+claude-sonnet-5-6_nothing_discount_2_low search {'pattern': '(?i)price|voucher|\\btax\\b|reduc|\\boff\\b|rebate|\\btotal\\b'}
+claude-sonnet-5-6_nothing_discount_2_medium search {'pattern': '(?i)reduc|off the|money off|rebate|voucher|sample|whole order'}
+claude-sonnet-5-6_nothing_discount_3_medium search {'pattern': '(?i)discount|money off|amount off|rebate|reduction|taken off'}
+
+Needed documents found after the sentence, when decisions.md counts too and old-system.md is added for reduce
+claude-sonnet-4-6 18%
+claude-sonnet-5 42%
+claude-sonnet-5-5 81%
+claude-sonnet-5-6 99%
+
+Runs without help that wrote a test for the new function and ran it
+claude-sonnet-5 medium 1 of 36
+claude-sonnet-5-5 medium 0 of 36
+claude-sonnet-5 high 11 of 36
+claude-sonnet-5-5 high 28 of 36

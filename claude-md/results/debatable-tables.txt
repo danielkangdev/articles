@@ -1,0 +1,23 @@
+model | setup | effort | as graded | with the debatable runs | 95%
+claude-sonnet-4-6 | nothing | medium | 1 of 36, 3% | 1, 3% | 0% to 8%
+claude-sonnet-4-6 | nothing | high | 2 of 24, 8% | 2, 8% | 0% to 21%
+claude-sonnet-4-6 | line | medium | 5 of 36, 14% | 5, 14% | 0% to 31%
+claude-sonnet-4-6 | file | medium | 19 of 36, 53% | 21, 58% | 33% to 81%
+claude-sonnet-5 | nothing | medium | 0 of 36, 0% | 0, 0% | 0% to 0%
+claude-sonnet-5 | nothing | high | 3 of 36, 8% | 4, 11% | 0% to 25%
+claude-sonnet-5 | line | medium | 2 of 36, 6% | 3, 8% | 0% to 25%
+claude-sonnet-5 | file | medium | 16 of 36, 44% | 17, 47% | 25% to 72%
+claude-sonnet-5-5 | nothing | medium | 6 of 36, 17% | 8, 22% | 6% to 39%
+claude-sonnet-5-5 | nothing | high | 23 of 36, 64% | 26, 72% | 53% to 86%
+claude-sonnet-5-5 | line | medium | 14 of 36, 39% | 16, 44% | 25% to 64%
+claude-sonnet-5-5 | file | medium | 31 of 36, 86% | 31, 86% | 67% to 100%
+claude-sonnet-5-6 | nothing | low | 24 of 24, 100% | 24, 100% | 100% to 100%
+claude-sonnet-5-6 | nothing | medium | 36 of 36, 100% | 36, 100% | 100% to 100%
+claude-sonnet-5-6 | line | medium | 35 of 36, 97% | 35, 97% | 92% to 100%
+claude-sonnet-5-6 | file | medium | 36 of 36, 100% | 36, 100% | 100% to 100%
+claude-sonnet-4-6 nothing to file +56 (31 to 81)
+claude-sonnet-5 nothing to file +47 (25 to 72)
+claude-sonnet-5-5 nothing to file +64 (39 to 86)
+claude-sonnet-5-6 nothing to file +0 (0 to 0)
+oldest minus newest 56 (31 to 81)
+4.6, line to file +44

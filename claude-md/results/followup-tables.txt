@@ -1,0 +1,7 @@
+model | effort | runs | errors | solved | 95% | old | new | opened docs | needed docs found | $ a run
+claude-sonnet-5 | medium | 36 | 0 | 0% | 0% to 0% | 0% | 0% | 42% | 10% | 0.059
+claude-sonnet-5 | high | 36 | 0 | 8% | 0% to 17% | 11% | 6% | 75% | 36% | 0.127
+claude-sonnet-5-5 | medium | 36 | 0 | 17% | 3% to 33% | 11% | 22% | 61% | 42% | 0.043
+claude-sonnet-5-5 | high | 36 | 0 | 64% | 44% to 83% | 44% | 83% | 97% | 73% | 0.076
+claude-sonnet-5-6 | low | 24 | 0 | 100% | 100% to 100% | 100% | 100% | 100% | 98% | 0.085
+claude-sonnet-5-6 | medium | 36 | 0 | 100% | 100% to 100% | 100% | 100% | 100% | 99% | 0.096

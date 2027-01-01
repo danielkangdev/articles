@@ -7,13 +7,24 @@ permissions:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest        # the experiment ran on Windows
+    defaults:
+      run:
+        working-directory: claude-md
+        shell: bash
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
-      - run: python -m unittest -v
-        working-directory: unknown-outcome
-      - run: python faults.py
-        working-directory: unknown-outcome
+      - run: pip install anthropic==2.25.0
+      - run: python -m unittest -v test_harness
+      - name: The checks grade known answers correctly
+        run: python solutions/validate.py
+      - name: The tables can be computed again from the raw runs
+        run: |
+          python -m tarfile -e results/main.tar.xz results
+          python -m tarfile -e results/followup.tar.xz results
+          for s in main:analyse followup:followup debatable:debatable mechanism:mechanism; do
+            python ${s#*:}.py | diff --strip-trailing-cr - results/${s%:*}-tables.txt
+          done

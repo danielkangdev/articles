@@ -1,0 +1,2 @@
+# The hashes in claude-md/*.sha256 only match if the files keep their exact bytes.
+claude-md/** -text

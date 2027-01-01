@@ -1,7 +1,7 @@
 # Articles
 
-Notes on backend systems and the ways they fail, by [Daniel Kang](https://github.com/danielkangdev). Each folder holds one article and the code behind its numbers.
+Experiments with AI coding agents, by [Daniel Kang](https://github.com/danielkangdev). Each folder holds one article, the code behind its numbers and the raw results.
 
-- [A timeout is not a failure](unknown-outcome/) (December 2026). Six ways to handle a payment call that never answered, tested against 15 kinds of failure.
+- [Does Claude Sonnet still need a CLAUDE.md?](claude-md/) (December 2026). Four versions of one model, 12 tasks that depend on rules hidden in the documents, 552 runs.
 
-The code needs only the Python standard library and is under the MIT license. The text is © 2026 Daniel Kang.
+The code is under the MIT license. The text is © 2026 Daniel Kang.

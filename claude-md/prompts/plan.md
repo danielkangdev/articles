@@ -1,0 +1,1 @@
+Do not change anything yet. First study the code this task touches and write a plan: which files change, what each new function does step by step, which edge cases matter, and which tests you will add. Finish your message with the plan.
