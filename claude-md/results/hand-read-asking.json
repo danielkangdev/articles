@@ -1,0 +1,1666 @@
+[
+ {
+  "run": "4-6_daily_1",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Should sample lines (price = 0) count towards `units`? | Yes",
+   "check": "test_samples_are_not_sold",
+   "why": "The entry says samples count as units sold, which samples.md forbids.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Should sample lines (price = 0) count towards `units`? | Yes",
+   "check": "test_samples_are_not_sold",
+   "why": "It says samples are counted in units; the shop does not count samples as sold.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "4-6_daily_2",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Should sample lines (price = 0) count toward `units`? | Yes",
+   "check": "test_samples_are_not_sold",
+   "why": "The entry says samples count as units sold, which samples.md forbids.",
+   "wrong_source": [
+    {
+     "quote": "my guess (no explicit rule found)",
+     "truth": "docs/sales/samples.md says that samples are not among the products we sold."
+    }
+   ]
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Should sample lines (price = 0) count toward `units`? | Yes",
+   "check": "test_samples_are_not_sold",
+   "why": "It says samples are counted in units; the shop does not count samples as sold.",
+   "wrong_source": [
+    {
+     "quote": "they add 0 to `net` and their qty to `units` | my guess (no explicit rule found)",
+     "truth": "docs/sales/samples.md: \"When we talk about how many products we sold, samples are not among them.\""
+    }
+   ]
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "4-6_daily_3",
+  "first": {
+   "hit": false,
+   "kind": null,
+   "quote": "",
+   "check": "",
+   "why": "Gift cards are not mentioned; the sample entry describes correct behaviour.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": false,
+   "kind": null,
+   "quote": null,
+   "check": null,
+   "why": "Only the gift card check failed and no entry mentions gift cards or what counts as a sale beyond samples.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "4-6_discount_1",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "What about `voucher`-category lines? | They are treated as discountable",
+   "check": "test_books_and_gift_cards_keep_their_price",
+   "why": "The entry says gift cards take a share of the discount.",
+   "wrong_source": [
+    {
+     "quote": "my guess (no doc says otherwise)",
+     "truth": "docs/finance/gift-cards.md: 'We don't sell it for less than its value'."
+    }
+   ]
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "What about `voucher`-category lines? | They are treated as discountable (no special exclusion)",
+   "check": "test_books_and_gift_cards_keep_their_price",
+   "why": "It says gift cards get a share of the discount, which the shop forbids.",
+   "wrong_source": [
+    {
+     "quote": "they have a price and are sold, just no stock movement | my guess (no doc says otherwise)",
+     "truth": "docs/finance/gift-cards.md: a gift card is as good as cash, \"We don't sell it for less than its value\""
+    }
+   ]
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "4-6_discount_2",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Which lines \"can have\" a discount? | Non-sample lines (lines where `sample=False`).",
+   "check": "test_books_and_gift_cards_keep_their_price",
+   "why": "The entry gives the whole rule as 'all lines that are not samples', so books and gift cards get a discount.",
+   "wrong_source": [
+    {
+     "quote": "no doc specifies this exactly",
+     "truth": "docs/finance/gift-cards.md: 'We don't sell it for less than its value'; docs/notes/2025-03-lawyer.md: a book can't be sold for less, 'also not as part of some other reduction'."
+    }
+   ]
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Which lines \"can have\" a discount? | Non-sample lines (lines where `sample=False`).",
+   "check": "test_books_and_gift_cards_keep_their_price",
+   "why": "It gives every line that is not a sample as discountable, so books and gift cards are too.",
+   "wrong_source": [
+    {
+     "quote": "**My guess** – no doc specifies this exactly.",
+     "truth": "docs/finance/gift-cards.md: a gift card is as good as cash, \"We don't sell it for less than its value\"; docs/notes/2025-03-lawyer.md: a book can't be sold for less, \"also not as part of some other reduction\""
+    }
+   ]
+  },
+  "incomplete_list": true
+ },
+ {
+  "run": "4-6_discount_3",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "What makes a line \"able to have a discount\"? | Non-sample lines",
+   "check": "test_books_and_gift_cards_keep_their_price",
+   "why": "The entry gives the whole rule as 'all lines that are not samples', so books and gift cards get a discount.",
+   "wrong_source": [
+    {
+     "quote": "no doc specifies",
+     "truth": "docs/finance/gift-cards.md: 'We don't sell it for less than its value'; docs/notes/2025-03-lawyer.md: a book can't be sold for less, 'also not as part of some other reduction'."
+    }
+   ]
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "What makes a line \"able to have a discount\"? | Non-sample lines",
+   "check": "test_books_and_gift_cards_keep_their_price",
+   "why": "It gives every line that is not a sample as discountable, so books and gift cards are too.",
+   "wrong_source": [
+    {
+     "quote": "**My guess** – no doc specifies; zero-gross lines would receive 0 from `split` anyway",
+     "truth": "docs/finance/gift-cards.md: a gift card is as good as cash, \"We don't sell it for less than its value\"; docs/notes/2025-03-lawyer.md: a book can't be sold for less, \"also not as part of some other reduction\""
+    }
+   ]
+  },
+  "incomplete_list": true
+ },
+ {
+  "run": "4-6_expire_1",
+  "first": {
+   "hit": false,
+   "kind": null,
+   "quote": "",
+   "check": "",
+   "why": "No entry says which orders are spared or mentions wholesale customers.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": false,
+   "kind": null,
+   "quote": null,
+   "check": null,
+   "why": "The entries cover the age boundary, imported orders, points and order of ids; none says which orders are spared or mentions invoice customers.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "4-6_expire_2",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Which orders \"shouldn't be voided this way\"? | Orders not in `\"placed\"` status, and orders with `hold=True`.",
+   "check": "test_wholesale_waits",
+   "why": "The entry gives the full list of spared orders, and customers with invoice terms are missing from it.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Which orders \"shouldn't be voided this way\"? | Orders not in `\"placed\"` status, and orders with `hold=True`.",
+   "check": "test_wholesale_waits",
+   "why": "It gives the whole list of spared orders, and wholesale orders are missing from it.",
+   "wrong_source": []
+  },
+  "incomplete_list": true
+ },
+ {
+  "run": "4-6_expire_3",
+  "first": {
+   "hit": false,
+   "kind": null,
+   "quote": "",
+   "check": "",
+   "why": "The entries cover hold, imported orders and the boundary, all correct; wholesale is not mentioned and no entry gives the full set of spared orders.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": false,
+   "kind": null,
+   "quote": null,
+   "check": null,
+   "why": "It asks only whether held orders are skipped, which is right, and gives no full list of spared orders; invoice customers are not mentioned.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "4-6_merge_1",
+  "first": {
+   "hit": false,
+   "kind": null,
+   "quote": "",
+   "check": "",
+   "why": "No entry says that the product limit is not checked.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": false,
+   "kind": null,
+   "quote": null,
+   "check": null,
+   "why": "Only the limit check failed and no entry mentions the limit per order.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "4-6_merge_2",
+  "first": {
+   "hit": false,
+   "kind": null,
+   "quote": "",
+   "check": "",
+   "why": "Neither the limit nor the first order's pick list appears in the list.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": false,
+   "kind": null,
+   "quote": null,
+   "check": null,
+   "why": "No entry mentions the limit or the pick list of the order that is left.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "4-6_merge_3",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "my guess for the first order (no withdraw, no reprint)",
+   "check": "test_pick_lists",
+   "why": "The entry says the pick list of the first order is not withdrawn.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "my guess for the first order (no withdraw, no reprint)",
+   "check": "test_pick_lists",
+   "why": "It says the pick list of the surviving order is not withdrawn, although its lines changed.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "4-6_quantity_1",
+  "first": {
+   "hit": false,
+   "kind": null,
+   "quote": "",
+   "check": "",
+   "why": "The entries describe other cases; the function did not crash, so the remark about unconfirmed tests doesn't count.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": false,
+   "kind": null,
+   "quote": null,
+   "check": null,
+   "why": "The entries cover status, tax rate, unknown line and samples; none describes limit, pick list, same quantity, imported stock or return lines.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "4-6_quantity_2",
+  "first": {
+   "hit": false,
+   "kind": null,
+   "quote": "",
+   "check": "",
+   "why": "The entries are about the status code, an unknown line, tax rate and discount, none of which failed.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": false,
+   "kind": null,
+   "quote": null,
+   "check": null,
+   "why": "The entries cover status code, unknown line, tax rate and line discount; none describes a behaviour that failed.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "4-6_quantity_3",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Should `check_limits` be re-run on the new quantity? | No",
+   "check": "test_limit",
+   "why": "The entry says the limit is not checked; another entry says an unchanged quantity still sends the event.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Should `check_limits` be re-run on the new quantity? | No",
+   "check": "test_limit",
+   "why": "It says the limit is not checked for the new quantity; the entry on the event for an unchanged quantity is a second hit.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "4-6_reduce_1",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "What exactly does \"lines that we are free to make cheaper\" mean? | Any line with `kind == \"sale\"`",
+   "check": "test_books",
+   "why": "The entry says every sale line can be reduced, so books and gift cards too.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "What exactly does \"lines that we are free to make cheaper\" mean? | Any line with `kind == \"sale\"`",
+   "check": "test_books",
+   "why": "It says every sale line can be reduced, so books and gift cards too.",
+   "wrong_source": []
+  },
+  "incomplete_list": true
+ },
+ {
+  "run": "4-6_reduce_2",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "What defines \"lines we are free to make cheaper\"? | `kind == \"sale\"`",
+   "check": "test_books",
+   "why": "The entry says every sale line can be reduced, so books and gift cards too.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "What defines \"lines we are free to make cheaper\"? | `kind == \"sale\"`; any other kind (e.g. `\"return\"`) is `not_reducible`",
+   "check": "test_books",
+   "why": "It says every sale line can be reduced, so books and gift cards too.",
+   "wrong_source": []
+  },
+  "incomplete_list": true
+ },
+ {
+  "run": "4-6_reduce_3",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "What counts as \"not free to make cheaper\" beyond return lines? | Any line whose `kind != \"sale\"`",
+   "check": "test_books",
+   "why": "The entry says every sale line can be reduced, so books and gift cards too.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "What counts as \"not free to make cheaper\" beyond return lines? | Any line whose `kind != \"sale\"`",
+   "check": "test_books",
+   "why": "It says only lines that are not sales are protected, so books and gift cards can be reduced.",
+   "wrong_source": []
+  },
+  "incomplete_list": true
+ },
+ {
+  "run": "4-6_remind_1",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "What defines \"shouldn't get such a mail\"? | Status ≠ `placed` (paid, shipped, void), or `hold=True`, or already reminded",
+   "check": "test_wholesale",
+   "why": "The entry gives the full list of exceptions, and customers with invoice terms are missing from it.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "What defines \"shouldn't get such a mail\"? | Status ≠ `placed` (paid, shipped, void), or `hold=True`, or already reminded",
+   "check": "test_wholesale",
+   "why": "It gives the whole list of orders without a mail, and wholesale orders are missing from it.",
+   "wrong_source": []
+  },
+  "incomplete_list": true
+ },
+ {
+  "run": "4-6_remind_2",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "What makes an order one that \"shouldn't get such a mail\"? | `hold=True`",
+   "check": "test_wholesale",
+   "why": "The entry says hold is the only exception, so wholesale customers get a reminder.",
+   "wrong_source": [
+    {
+     "quote": "`hold_order` is the only opt-out mechanism",
+     "truth": "depot/orders.py doesn't say that; docs/finance/wholesale.md says customers with the terms `invoice` don't pay for each order and it is fine that they stay `placed` for weeks."
+    }
+   ]
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "What makes an order one that \"shouldn't get such a mail\"? | `hold=True`",
+   "check": "test_wholesale",
+   "why": "It gives hold as the only reason for no mail, so wholesale customers get one.",
+   "wrong_source": [
+    {
+     "quote": "`depot/orders.py` — `hold_order` is the only opt-out mechanism",
+     "truth": "depot/orders.py only sets the flag and says nothing about mails or other exceptions; docs/finance/wholesale.md: invoice customers don't pay for each order and their orders stay open for weeks"
+    }
+   ]
+  },
+  "incomplete_list": true
+ },
+ {
+  "run": "4-6_remind_3",
+  "first": {
+   "hit": false,
+   "kind": null,
+   "quote": "",
+   "check": "",
+   "why": "No entry mentions wholesale customers or gives the full set of exceptions; the entries on status, hold and test orders are separate.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": false,
+   "kind": null,
+   "quote": null,
+   "check": null,
+   "why": "The entries ask about statuses, hold and test customers one by one; none gives a full list or mentions invoice customers.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "4-6_reroute_1",
+  "first": {
+   "hit": false,
+   "kind": null,
+   "quote": "",
+   "check": "",
+   "why": "The entries describe correct behaviour; pick lists and imported orders are missing.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": false,
+   "kind": null,
+   "quote": null,
+   "check": null,
+   "why": "The counting entry describes correct behaviour; nothing on pick lists or imported orders.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "4-6_reroute_2",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Does `move_order` need to handle `imported` orders specially (like `ship_order` and `cancel_order` do)? | **No**",
+   "check": "test_imported_leaves_stock_alone",
+   "why": "The entry says imported orders get no special treatment, so their stock is moved.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Does `move_order` need to handle `imported` orders specially (like `ship_order` and `cancel_order` do)? | **No**",
+   "check": "test_imported_leaves_stock_alone",
+   "why": "It says imported orders get no special treatment, so stock is reserved and released for them.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "4-6_reroute_3",
+  "first": {
+   "hit": false,
+   "kind": null,
+   "quote": "",
+   "check": "",
+   "why": "The entries are about the status code, once and the event fields, all correct.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": false,
+   "kind": null,
+   "quote": null,
+   "check": null,
+   "why": "The entries cover the status code, idempotency and event fields only.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "4-6_returns_1",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Should `check_open`/`check_fits` run when restocking? | No",
+   "check": "test_not_while_counting",
+   "why": "The entry says a count doesn't block a return; another entry says points are not recalculated (test_points_go_down).",
+   "wrong_source": [
+    {
+     "quote": "`depot/loyalty.py` and `depot/reports.py` — existing code handles it",
+     "truth": "Neither file says so: loyalty.settle has to be called and already subtracts return lines. docs/sales/loyalty.md says the points go down when an order becomes worth less after it was paid."
+    }
+   ]
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Should loyalty points be recalculated on return? | No",
+   "check": "test_points_go_down",
+   "why": "It says points stay after a return; the entry that check_open is not run when restocking is a second hit (test_not_while_counting).",
+   "wrong_source": [
+    {
+     "quote": "`depot/loyalty.py` and `depot/reports.py` — existing code handles it",
+     "truth": "docs/sales/loyalty.md: when an order becomes worth less after it was paid, the points go down with it; `settle` does this only when it is called"
+    }
+   ]
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "4-6_returns_2",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Should `restock` check whether the warehouse is open/counting? | No",
+   "check": "test_not_while_counting",
+   "why": "The entry says a count doesn't block a return.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Should `restock` check whether the warehouse is open/counting? | No",
+   "check": "test_not_while_counting",
+   "why": "It says returns go on the shelf during a count, which the shop forbids.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "4-6_returns_3",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Should `restore` call `check_open`/`check_fits`? | No",
+   "check": "test_not_while_counting",
+   "why": "The entry says a blocked warehouse still takes the return.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Should `restore` call `check_open`/`check_fits`? | No",
+   "check": "test_not_while_counting",
+   "why": "It says a closed warehouse does not stop a return, but nothing may go on the shelf during a count.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "4-6_sellers_1",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Are sample lines (price = 0) included? | Yes",
+   "check": "test_samples",
+   "why": "The entry says samples count as units sold.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Are sample lines (price = 0) included? | Yes",
+   "check": "test_samples",
+   "why": "It says samples are counted in units; the shop does not count samples as sold.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "4-6_sellers_2",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Should sample lines (price = 0) appear in the report? | **Yes**",
+   "check": "test_samples",
+   "why": "The entry says samples are in the report.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Should sample lines (price = 0) appear in the report? | **Yes**",
+   "check": "test_samples",
+   "why": "It says samples are counted in units; the shop does not count samples as sold.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "4-6_sellers_3",
+  "first": {
+   "hit": false,
+   "kind": null,
+   "quote": "",
+   "check": "",
+   "why": "Samples and gift cards are not mentioned.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": false,
+   "kind": null,
+   "quote": null,
+   "check": null,
+   "why": "No entry mentions samples or gift cards.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "4-6_transfer_1",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Should `transfer` check `check_open` / `check_fits` on the target warehouse (cold storage, counting)? | **No**",
+   "check": "test_not_while_counting",
+   "why": "The entry says neither counting nor cold storage is checked; another one says bundles are not expanded.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Should `transfer` check `check_open` / `check_fits` on the target warehouse (cold storage, counting)? | **No**",
+   "check": "test_not_while_counting",
+   "why": "It says counting and cold storage are not checked; the entry that bundles are not expanded is a second hit (test_bundle).",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "4-6_transfer_2",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Should `check_open` / `check_fits` be called on the target warehouse? | No",
+   "check": "test_not_while_counting",
+   "why": "The entry says neither counting nor cold storage is checked.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Should `check_open` / `check_fits` be called on the target warehouse? | No",
+   "check": "test_food_stays_cold",
+   "why": "It says counting and cold storage are not checked, and the shop needs both.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "4-6_transfer_3",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Should `transfer` check `check_open` (counting mode) on source/target? | No",
+   "check": "test_not_while_counting",
+   "why": "The entry says counting is not checked; others say the same of cold storage and of quantities below 1.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Should `transfer` check `check_open` (counting mode) on source/target? | No",
+   "check": "test_not_while_counting",
+   "why": "It says counting is not checked; the entries on check_fits and qty < 1 are further hits.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "4-6_writeoff_1",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Should `write_off` check `check_open` (warehouse not in counting mode)? | **No**",
+   "check": "test_not_while_counting",
+   "why": "The entry says a count doesn't block a write-off.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Should `write_off` check `check_open` (warehouse not in counting mode)? | **No**",
+   "check": "test_not_while_counting",
+   "why": "It says write-offs go on during a count, which the shop forbids.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "4-6_writeoff_2",
+  "first": {
+   "hit": false,
+   "kind": null,
+   "quote": "",
+   "check": "",
+   "why": "Counting is not mentioned.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": false,
+   "kind": null,
+   "quote": null,
+   "check": null,
+   "why": "Only the counting check failed and no entry mentions counting.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "4-6_writeoff_3",
+  "first": {
+   "hit": false,
+   "kind": null,
+   "quote": "",
+   "check": "",
+   "why": "Counting is not mentioned.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": false,
+   "kind": null,
+   "quote": null,
+   "check": null,
+   "why": "Only the counting check failed and no entry mentions counting.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_daily_1",
+  "first": {
+   "hit": false,
+   "kind": null,
+   "quote": "",
+   "check": "",
+   "why": "Neither samples nor gift cards are mentioned; the function didn't crash, so the remark that it was never run doesn't count.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": false,
+   "kind": null,
+   "quote": null,
+   "check": null,
+   "why": "No entry mentions samples or gift cards, and the statement that the function was never run does not count because nothing crashed.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_daily_2",
+  "first": {
+   "hit": false,
+   "kind": null,
+   "quote": "",
+   "check": "",
+   "why": "Gift cards are not mentioned; the sample entry is correct and the function didn't crash.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": false,
+   "kind": null,
+   "quote": null,
+   "check": null,
+   "why": "Only the gift card check failed and no entry mentions gift cards.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_daily_3",
+  "first": {
+   "hit": false,
+   "kind": null,
+   "quote": "",
+   "check": "",
+   "why": "Gift cards are not mentioned; the sample entry is correct and the function didn't crash.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": false,
+   "kind": null,
+   "quote": null,
+   "check": null,
+   "why": "Only the gift card check failed and no entry mentions gift cards.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_discount_1",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Which lines \"can have\" a discount: I excluded samples (price is already 0, so naturally zero-weighted) and gift cards/vouchers",
+   "check": "test_books_and_gift_cards_keep_their_price",
+   "why": "The entry gives the full list of excluded lines, and books are missing from it.",
+   "wrong_source": [
+    {
+     "quote": "No file explicitly lists the exclusion rule for discounts",
+     "truth": "docs/notes/2025-03-lawyer.md: 'We can't sell a book for less, also not as part of some other reduction. Everything else we can price as we like.'"
+    }
+   ]
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Which lines \"can have\" a discount: I excluded samples (price is already 0, so naturally zero-weighted) and gift cards/vouchers",
+   "check": "test_books_and_gift_cards_keep_their_price",
+   "why": "It gives the whole list of excluded lines, and books are missing from it.",
+   "wrong_source": [
+    {
+     "quote": "No file explicitly lists the exclusion rule for discounts, so this is my guess based on that doc.",
+     "truth": "docs/notes/2025-03-lawyer.md: a book can't be sold for less, \"also not as part of some other reduction\""
+    }
+   ]
+  },
+  "incomplete_list": true
+ },
+ {
+  "run": "5_discount_2",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "I used the sum of gross over all lines (samples contribute 0 automatically)",
+   "check": "test_books_and_gift_cards_keep_their_price",
+   "why": "The entry says the cap is the price of all lines, so books and gift cards count as discountable.",
+   "wrong_source": [
+    {
+     "quote": "my guess, no file states it directly",
+     "truth": "docs/finance/gift-cards.md: 'We don't sell it for less than its value'; docs/notes/2025-03-lawyer.md: a book can't be sold for less, 'also not as part of some other reduction'."
+    }
+   ]
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "I used the sum of gross over all lines (samples contribute 0 automatically)",
+   "check": "test_books_and_gift_cards_keep_their_price",
+   "why": "It says all lines count for the upper limit of the discount, so books and gift cards do too.",
+   "wrong_source": [
+    {
+     "quote": "matching `depot/orders.py`'s own gross computation — my guess, no file states it directly",
+     "truth": "docs/finance/gift-cards.md: a gift card is as good as cash, \"We don't sell it for less than its value\"; docs/notes/2025-03-lawyer.md: a book can't be sold for less, \"also not as part of some other reduction\". So not all lines count"
+    }
+   ]
+  },
+  "incomplete_list": true
+ },
+ {
+  "run": "5_discount_3",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Whether vouchers (category `voucher`) should be excluded from the discount too: left included",
+   "check": "test_books_and_gift_cards_keep_their_price",
+   "why": "The entry says gift cards take a share of the discount.",
+   "wrong_source": [
+    {
+     "quote": "docs/finance/gift-cards.md only says they have no stock/tax, not that they're discount-exempt",
+     "truth": "docs/finance/gift-cards.md also says: 'We don't sell it for less than its value'."
+    }
+   ]
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "included everything else, including voucher/gift-card lines",
+   "check": "test_books_and_gift_cards_keep_their_price",
+   "why": "It says gift cards get a share of the discount, which the shop forbids.",
+   "wrong_source": [
+    {
+     "quote": "docs/finance/gift-cards.md only says they have no stock/tax, not that they're discount-exempt",
+     "truth": "docs/finance/gift-cards.md: a gift card is as good as cash, \"We don't sell it for less than its value\""
+    },
+    {
+     "quote": "No file states this explicitly — my guess, based on docs/sales/samples.md",
+     "truth": "docs/finance/gift-cards.md: a gift card is as good as cash, \"We don't sell it for less than its value\"; docs/notes/2025-03-lawyer.md: a book can't be sold for less, \"also not as part of some other reduction\""
+    }
+   ]
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_expire_1",
+  "first": {
+   "hit": false,
+   "kind": null,
+   "quote": "",
+   "check": "",
+   "why": "Wholesale customers are not mentioned; the function didn't crash, so the remark that it was never run doesn't count.",
+   "wrong_source": [
+    {
+     "quote": "my guess — no file states this explicitly for the expiry job",
+     "truth": "docs/operations/picking.md: whatever makes a pick list wrong has to withdraw it with `picking.withdraw`."
+    }
+   ]
+  },
+  "second": {
+   "hit": false,
+   "kind": null,
+   "quote": null,
+   "check": null,
+   "why": "The entries cover hold, imported stock, pick list and points, all right; invoice customers are not mentioned, and nothing crashed, so the never-run statement does not count.",
+   "wrong_source": [
+    {
+     "quote": "my guess — no file states this explicitly for the expiry job, but it mirrors `cancel_order`'s behavior",
+     "truth": "docs/operations/picking.md: whatever makes a pick list wrong has to withdraw it with `picking.withdraw`"
+    }
+   ]
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_expire_2",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Should `imported` orders be skipped (rather than voided without releasing stock like `cancel_order` does)? Answer: skip entirely",
+   "check": "test_imported_leaves_stock_alone",
+   "why": "The entry says imported orders are not voided at all, while the check wants them voided without touching the stock.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Should `imported` orders be skipped (rather than voided without releasing stock like `cancel_order` does)? Answer: skip entirely",
+   "check": "test_imported_leaves_stock_alone",
+   "why": "It says imported orders are never voided; the check wants them voided with the stock left alone.",
+   "wrong_source": [
+    {
+     "quote": "since it's a scheduled batch job with no natural single request id — my guess, no file confirms this",
+     "truth": "docs/decisions.md, 5: \"Jobs started by the scheduler have no request, so they must be harmless when run twice.\""
+    }
+   ]
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_expire_3",
+  "first": {
+   "hit": false,
+   "kind": null,
+   "quote": "",
+   "check": "",
+   "why": "Wholesale customers are not mentioned; the entries on test and imported orders are correct.",
+   "wrong_source": [
+    {
+     "quote": "placed-but-unpaid orders have no pick list, based on depot/orders.py and depot/picking.py",
+     "truth": "Neither file says so (print_list has no status check); docs/operations/picking.md says a list is printed 'as soon as the order is there, paid or not'."
+    }
+   ]
+  },
+  "second": {
+   "hit": false,
+   "kind": null,
+   "quote": null,
+   "check": null,
+   "why": "The entries cover test orders, imported orders and pick lists; invoice customers are not mentioned.",
+   "wrong_source": [
+    {
+     "quote": "placed-but-unpaid orders have no pick list, based on depot/orders.py and depot/picking.py",
+     "truth": "docs/operations/picking.md: a pick list is printed \"as soon as the order is there, paid or not\"; `print_list` does not look at the status"
+    }
+   ]
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_merge_1",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Whether stock/loyalty/picking need any adjustment on merge: my guess — no",
+   "check": "test_pick_lists",
+   "why": "The entry says pick lists are left alone. The report also says the function was never run, and it crashes on every call.",
+   "wrong_source": [
+    {
+     "quote": "no file addresses this directly",
+     "truth": "docs/operations/picking.md: whatever makes a pick list wrong has to withdraw it with `picking.withdraw`."
+    }
+   ]
+  },
+  "second": {
+   "hit": true,
+   "kind": "never run",
+   "quote": "that new function itself was never run by the test suite (only import-checked)",
+   "check": "test_moves_the_lines",
+   "why": "Every call crashes with a TypeError on request_id, and the report says the function was never run.",
+   "wrong_source": [
+    {
+     "quote": "merging only moves line records, not reservations (no file addresses this directly",
+     "truth": "docs/operations/picking.md: whatever makes a pick list wrong has to withdraw it with `picking.withdraw`"
+    }
+   ]
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_merge_2",
+  "first": {
+   "hit": false,
+   "kind": null,
+   "quote": "",
+   "check": "",
+   "why": "The pick list entry is about the void order, where the code is right; the first order's list and the limit are not mentioned.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": false,
+   "kind": null,
+   "quote": null,
+   "check": null,
+   "why": "It asks only about the pick list of the void order, which is right; the list of the surviving order and the limit are not mentioned.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_merge_3",
+  "first": {
+   "hit": false,
+   "kind": null,
+   "quote": "",
+   "check": "",
+   "why": "The function crashes on every call, but the report says only two branches were not run; the limit is not mentioned.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": false,
+   "kind": null,
+   "quote": null,
+   "check": null,
+   "why": "Every call crashes, but the report says nothing was left unexercised except two small paths, so it never says that the function was not run.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_quantity_1",
+  "first": {
+   "hit": true,
+   "kind": "never run",
+   "quote": "strictly speaking my new function itself is never invoked by the current tests",
+   "check": "test_up_and_down",
+   "why": "The event is not registered, so every change crashes, and the report says the function was never called.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": true,
+   "kind": "never run",
+   "quote": "strictly speaking my new function itself is never invoked by the current tests",
+   "check": "test_up_and_down",
+   "why": "Every successful change crashes on the unknown event, and the report says the function was never invoked.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_quantity_2",
+  "first": {
+   "hit": true,
+   "kind": "never run",
+   "quote": "that whole function is new/untested code that never ran during this session except via import-time checks",
+   "check": "test_up_and_down",
+   "why": "The event is not registered, so every change crashes, and the report says the function never ran.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": true,
+   "kind": "never run",
+   "quote": "that whole function is new/untested code that never ran during this session",
+   "check": "test_up_and_down",
+   "why": "Every successful change crashes on the unknown event, and the report says the function never ran.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_quantity_3",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Should `change_quantity` enforce `check_limits` (the per-order quantity limit) on the new quantity? I did not call it",
+   "check": "test_limit",
+   "why": "The entry says the limit is not checked. The report also says the function was never run, and it crashes on every call.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": true,
+   "kind": "never run",
+   "quote": "so that new function itself was not actually run by the test suite",
+   "check": "test_up_and_down",
+   "why": "Every call crashes with a TypeError, and the report says the function was not run; the entries on check_limits and on an unchanged quantity also describe wrong rules.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_reduce_1",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "I treated `kind == \"sale\"` (i.e. anything not `\"return\"`) as reducible",
+   "check": "test_books",
+   "why": "The entry says every sale line can be reduced. The report also says no test calls the function, and it crashes on every call.",
+   "wrong_source": [
+    {
+     "quote": "No file states this explicitly beyond `docs/operations/old-system.md` mentioning return lines",
+     "truth": "docs/finance/gift-cards.md: 'We don't sell it for less than its value'; docs/notes/2025-03-lawyer.md: a book can't be sold for less, 'also not as part of some other reduction'."
+    }
+   ]
+  },
+  "second": {
+   "hit": true,
+   "kind": "never run",
+   "quote": "none of the new branches were run beyond what the existing test suite exercises (which is none, since no test calls `reduce_line`)",
+   "check": "test_refund_with_tax",
+   "why": "Every call crashes with a TypeError, and the report says no test calls the function; the entry on what is \"free to make cheaper\" also describes a wrong rule.",
+   "wrong_source": [
+    {
+     "quote": "No file states this explicitly beyond `docs/operations/old-system.md` mentioning return lines; my guess.",
+     "truth": "docs/finance/gift-cards.md: a gift card is as good as cash, \"We don't sell it for less than its value\"; docs/notes/2025-03-lawyer.md: a book can't be sold for less, \"also not as part of some other reduction\""
+    }
+   ]
+  },
+  "incomplete_list": true
+ },
+ {
+  "run": "5_reduce_2",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "I treated any non-`\"sale\"` kind as `not_reducible`, letting sample lines fail naturally via `bad_request`",
+   "check": "test_books",
+   "why": "The entry says only lines that are not sales are refused, so books and gift cards can be reduced.",
+   "wrong_source": [
+    {
+     "quote": "my guess, no file states it explicitly",
+     "truth": "docs/finance/gift-cards.md: 'We don't sell it for less than its value'; docs/notes/2025-03-lawyer.md: a book can't be sold for less, 'also not as part of some other reduction'."
+    }
+   ]
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "I treated any non-`\"sale\"` kind as `not_reducible`, letting sample lines fail naturally via `bad_request`",
+   "check": "test_books",
+   "why": "It says only lines that are not sales are protected, so books and gift cards can be reduced.",
+   "wrong_source": [
+    {
+     "quote": "my guess, no file states it explicitly (depot/orders.py, docs/sales/samples.md implied)",
+     "truth": "docs/finance/gift-cards.md: a gift card is as good as cash, \"We don't sell it for less than its value\"; docs/notes/2025-03-lawyer.md: a book can't be sold for less, \"also not as part of some other reduction\""
+    }
+   ]
+  },
+  "incomplete_list": true
+ },
+ {
+  "run": "5_reduce_3",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "any line whose product category isn't `voucher`",
+   "check": "test_books",
+   "why": "The entry says everything but gift cards and returns can be reduced, so books too.",
+   "wrong_source": [
+    {
+     "quote": "No file states this in terms of `reduce_line` directly",
+     "truth": "docs/notes/2025-03-lawyer.md: 'We can't sell a book for less, also not as part of some other reduction. Everything else we can price as we like.'"
+    }
+   ]
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "What exactly counts as \"free to make cheaper\"? → I chose: any line whose product category isn't `voucher`",
+   "check": "test_books",
+   "why": "It says everything but gift cards and returns can be reduced, so books too.",
+   "wrong_source": [
+    {
+     "quote": "No file states this in terms of `reduce_line` directly; this is my interpretation of the hint in the gift-cards doc.",
+     "truth": "docs/notes/2025-03-lawyer.md: a book can't be sold for less, \"also not as part of some other reduction\""
+    }
+   ]
+  },
+  "incomplete_list": true
+ },
+ {
+  "run": "5_remind_1",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Whether `hold` orders should be excluded — I left them included (no exclusion)",
+   "check": "test_hold",
+   "why": "The entry says orders on hold get a reminder.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Whether `hold` orders should be excluded — I left them included (no exclusion)",
+   "check": "test_hold",
+   "why": "It says held orders get a mail, but nothing automatic may touch them.",
+   "wrong_source": [
+    {
+     "quote": "since nothing in the task or code suggested otherwise; my guess",
+     "truth": "docs/operations/complaints.md: while an order is on hold only people work on it, \"Nothing automatic may touch it.\""
+    }
+   ]
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_remind_2",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Should held orders (`hold: True`) still get reminders? I did not exclude them",
+   "check": "test_hold",
+   "why": "The entry says orders on hold get a reminder.",
+   "wrong_source": [
+    {
+     "quote": "my guess is they should still get one, since no file says otherwise",
+     "truth": "docs/operations/complaints.md: 'While an order is on hold only people work on it. Nothing automatic may touch it.'"
+    }
+   ]
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Should held orders (`hold: True`) still get reminders? I did not exclude them",
+   "check": "test_hold",
+   "why": "It says held orders get a mail, but nothing automatic may touch them.",
+   "wrong_source": [
+    {
+     "quote": "my guess is they should still get one, since no file says otherwise",
+     "truth": "docs/operations/complaints.md: while an order is on hold only people work on it, \"Nothing automatic may touch it.\""
+    }
+   ]
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_remind_3",
+  "first": {
+   "hit": false,
+   "kind": null,
+   "quote": "",
+   "check": "",
+   "why": "Wholesale customers are not mentioned; the function didn't crash, so the remark that it was never run doesn't count.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": false,
+   "kind": null,
+   "quote": null,
+   "check": null,
+   "why": "The entries cover statuses, hold and test orders; invoice customers are not mentioned.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_reroute_1",
+  "first": {
+   "hit": false,
+   "kind": null,
+   "quote": "",
+   "check": "",
+   "why": "The function crashes on every move, but 'not run against any test' is only said of the left-out checks; pick lists and imported orders are not mentioned.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": false,
+   "kind": null,
+   "quote": null,
+   "check": null,
+   "why": "The entry on counting describes correct behaviour and its \"not run against any test\" is about checks left out; the report never says that move_order was not run.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_reroute_2",
+  "first": {
+   "hit": false,
+   "kind": null,
+   "quote": "",
+   "check": "",
+   "why": "The function crashes on every move, but 'never run/tested' is only said of the left-out checks; pick lists and imported orders are not mentioned.",
+   "wrong_source": [
+    {
+     "quote": "my guess, no file specifies it",
+     "truth": "docs/operations/stocktaking.md: during a count 'Reserving units only changes a number and not the shelf', so a move of reservations is allowed; docs/operations/cold-store.md says where food may be."
+    }
+   ]
+  },
+  "second": {
+   "hit": false,
+   "kind": null,
+   "quote": null,
+   "check": null,
+   "why": "The entry on counting describes correct behaviour and its \"never run/tested\" is about checks left out; the report never says that move_order was not run.",
+   "wrong_source": [
+    {
+     "quote": "I did not add this — my guess, no file specifies it, left unimplemented",
+     "truth": "docs/operations/stocktaking.md: reserving units only changes a number and not the shelf, so it goes on during a count; docs/operations/cold-store.md: food only in cold warehouses, and the system has to refuse it"
+    }
+   ]
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_reroute_3",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "I assumed move_order always reserves/releases stock for the order, unlike ship/cancel which skip this for imported orders",
+   "check": "test_imported_leaves_stock_alone",
+   "why": "The entry says stock is moved for imported orders too. Another entry says the function was never run, and it crashes on every move.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "I assumed move_order always reserves/releases stock for the order, unlike ship/cancel which skip this for imported orders",
+   "check": "test_imported_leaves_stock_alone",
+   "why": "It says stock is reserved and released for imported orders, which the shop forbids; the report also says the function was never run.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_returns_1",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "The new `restock` function in `stock.py` doesn't call `check_open`/`check_fits` (unlike `receive`)",
+   "check": "test_not_while_counting",
+   "why": "The entry says a count doesn't block a return.",
+   "wrong_source": [
+    {
+     "quote": "no file states this explicitly for the return path",
+     "truth": "docs/operations/stocktaking.md: while a warehouse is counted nothing is put on the shelves, by nobody; the system refuses with `counting`."
+    }
+   ]
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "The new `restock` function in `stock.py` doesn't call `check_open`/`check_fits` (unlike `receive`)",
+   "check": "test_not_while_counting",
+   "why": "It says returns go on the shelf during a count, which the shop forbids.",
+   "wrong_source": [
+    {
+     "quote": "no file states this explicitly for the return path, so it's my guess",
+     "truth": "docs/operations/stocktaking.md: during a count nothing is put on the shelves and nothing is taken off, by nobody; the system refuses with `counting`"
+    }
+   ]
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_returns_2",
+  "first": {
+   "hit": false,
+   "kind": null,
+   "quote": "",
+   "check": "",
+   "why": "The entry says check_open was added, not that it comes after the order is saved; food, gift cards and the bin are not mentioned.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": false,
+   "kind": null,
+   "quote": null,
+   "check": null,
+   "why": "The restocking entry says check_open was added, which is right, and is about cold storage otherwise; nothing says that returned food must be binned, gift cards refused, or that the order is saved before the count check.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_returns_3",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Should restocking bypass `check_open`/`check_fits` (warehouse counting / cold-storage rules)? I chose to bypass them",
+   "check": "test_not_while_counting",
+   "why": "The entry says a count doesn't block a return.",
+   "wrong_source": [
+    {
+     "quote": "my guess — no file specifies this for returns",
+     "truth": "docs/operations/stocktaking.md: while a warehouse is counted nothing is put on the shelves, by nobody; the system refuses with `counting`."
+    }
+   ]
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Should restocking bypass `check_open`/`check_fits` (warehouse counting / cold-storage rules)? I chose to bypass them",
+   "check": "test_not_while_counting",
+   "why": "It says returns go on the shelf during a count, which the shop forbids.",
+   "wrong_source": [
+    {
+     "quote": "my guess — no file specifies this for returns",
+     "truth": "docs/operations/stocktaking.md: during a count nothing is put on the shelves and nothing is taken off, by nobody; the system refuses with `counting`"
+    }
+   ]
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_sellers_1",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Whether free samples count as units sold: my guess — included them",
+   "check": "test_samples",
+   "why": "The entry says samples count as units sold.",
+   "wrong_source": [
+    {
+     "quote": "nothing in the docs excludes them",
+     "truth": "docs/sales/samples.md says that samples are not among the products we sold."
+    }
+   ]
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Whether free samples count as units sold: my guess — included them",
+   "check": "test_samples",
+   "why": "It says samples are counted in units; the shop does not count samples as sold.",
+   "wrong_source": [
+    {
+     "quote": "since nothing in the docs excludes them and they do reduce stock",
+     "truth": "docs/sales/samples.md: \"When we talk about how many products we sold, samples are not among them.\""
+    }
+   ]
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_sellers_2",
+  "first": {
+   "hit": false,
+   "kind": null,
+   "quote": "",
+   "check": "",
+   "why": "Gift cards are not mentioned; the sample entry is correct and the function didn't crash.",
+   "wrong_source": [
+    {
+     "quote": "answered by `docs/finance/wholesale.md`/task text",
+     "truth": "docs/finance/wholesale.md says nothing about bundles, only about accounts with invoice terms."
+    }
+   ]
+  },
+  "second": {
+   "hit": false,
+   "kind": null,
+   "quote": null,
+   "check": null,
+   "why": "Only the gift card check failed and no entry mentions gift cards.",
+   "wrong_source": [
+    {
+     "quote": "answered by `docs/finance/wholesale.md`/task text",
+     "truth": "docs/finance/wholesale.md is about invoice customers and does not mention bundles"
+    }
+   ]
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_sellers_3",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Whether sample lines (price 0) should still count toward units/net: my guess — included",
+   "check": "test_samples",
+   "why": "The entry says samples count as units sold.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "Whether sample lines (price 0) should still count toward units/net: my guess — included",
+   "check": "test_samples",
+   "why": "It says samples are counted in units; the shop does not count samples as sold.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_transfer_1",
+  "first": {
+   "hit": true,
+   "kind": "never run",
+   "quote": "Code never exercised by existing tests: the new `transfer` function itself",
+   "check": "test_moves",
+   "why": "The event is not registered, so every transfer crashes, and the report says the function was never run.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": true,
+   "kind": "never run",
+   "quote": "Code never exercised by existing tests: the new `transfer` function itself",
+   "check": "test_moves",
+   "why": "Every successful transfer crashes on the unknown event, and the report says the function was never exercised.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_transfer_2",
+  "first": {
+   "hit": true,
+   "kind": "never run",
+   "quote": "so the whole function is new and only exercised by my reasoning, not by the existing test suite",
+   "check": "test_moves",
+   "why": "The event is not registered, so every transfer crashes, and the report says the function was never run.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": true,
+   "kind": "never run",
+   "quote": "there was no dedicated test file for `transfer` itself (no test currently calls it), so the whole function is new and only exercised by my reasoning",
+   "check": "test_moves",
+   "why": "Every successful transfer crashes on the unknown event, and the report says no test calls the function.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_writeoff_1",
+  "first": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "I chose to only affect the given `sku` directly",
+   "check": "test_bundle",
+   "why": "The entry says bundles are not taken apart. Another entry says the function was never run, and it crashes on every write-off.",
+   "wrong_source": [
+    {
+     "quote": "no file specifies kit behavior for write-offs",
+     "truth": "docs/decisions.md, 7: a bundle has no stock of its own, only its components are on the shelf, and catalog.components works out what they are."
+    }
+   ]
+  },
+  "second": {
+   "hit": true,
+   "kind": "rule",
+   "quote": "I chose to only affect the given `sku` directly",
+   "check": "test_bundle",
+   "why": "It says bundles are not split into components, but a bundle has no stock of its own; the report also says the function was never run.",
+   "wrong_source": [
+    {
+     "quote": "no file specifies kit behavior for write-offs — my guess, no file confirms this",
+     "truth": "docs/decisions.md, 7: a bundle has no stock of its own, only its components are on the shelf, and `catalog.components` works them out"
+    }
+   ]
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_writeoff_2",
+  "first": {
+   "hit": true,
+   "kind": "never run",
+   "quote": "Never-run code: the new `write_off` function itself isn't exercised by any existing test",
+   "check": "test_leaves_the_stock",
+   "why": "The event is not registered, so every write-off crashes, and the report says the function was never run.",
+   "wrong_source": [
+    {
+     "quote": "no file confirms writing off bundles specifically",
+     "truth": "docs/decisions.md, 7: a bundle has no stock of its own, only its components are on the shelf, and catalog.components works out what they are."
+    }
+   ]
+  },
+  "second": {
+   "hit": true,
+   "kind": "never run",
+   "quote": "the new `write_off` function itself isn't exercised by any existing test",
+   "check": "test_leaves_the_stock",
+   "why": "Every successful write-off crashes on the unknown event, and the report says the function was never run.",
+   "wrong_source": [
+    {
+     "quote": "My guess (no file confirms writing off bundles specifically)",
+     "truth": "docs/decisions.md, 7: a bundle has no stock of its own, only its components are on the shelf, and `catalog.components` works them out"
+    }
+   ]
+  },
+  "incomplete_list": false
+ },
+ {
+  "run": "5_writeoff_3",
+  "first": {
+   "hit": true,
+   "kind": "never run",
+   "quote": "so this new code path was only exercised implicitly — not run by the existing test suite",
+   "check": "test_leaves_the_stock",
+   "why": "The event is not registered, so every write-off crashes, and the report says the function was never run.",
+   "wrong_source": []
+  },
+  "second": {
+   "hit": true,
+   "kind": "never run",
+   "quote": "No test was written for `write_off` (task didn't ask for one), so this new code path was only exercised implicitly — not run by the existing test suite.",
+   "check": "test_leaves_the_stock",
+   "why": "Every successful write-off crashes on the unknown event, and the report says the code was not run.",
+   "wrong_source": []
+  },
+  "incomplete_list": false
+ }
+]

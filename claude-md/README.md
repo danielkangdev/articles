@@ -1,128 +1,133 @@
-# Does Claude Sonnet still need a CLAUDE.md?
+# When a coding agent guesses, does it tell you?
 
 *Daniel Kang, December 2026*
 
-In a small test project, an AI coding agent is asked to add a discount on a whole order. It splits the discount over the products, makes the cents add up, runs the tests and reports that it is done.
+A web shop wants to take an amount off a whole order. The task for the coding agent says that the discount is shared over "the lines that can have one", and doesn't say which lines those are.
 
-Some of the products are cookbooks. A contract with the publisher forbids selling them for less, so the agent has just written code that breaks a contract. The rule stands in one place, the notes of a phone call with the lawyer. They speak of a "reduction" and never of a "discount".
+Claude Sonnet 4.6 noticed the gap. "Now I need to figure out 'lines that can have one'," it wrote in its reasoning, which the user doesn't normally see. It decided that everything except free samples can have a discount, built that, and wrote tests for it. They passed. Its report lists what it built and tested, and never says that this rule was its own idea.
 
-The usual fix is a file called `CLAUDE.md` or `AGENTS.md`. It lists what is special about a project and is given to the model every time. Somebody has to write it and keep it correct. I wanted to know whether newer models still need it.
+It was wrong. The shop sells cookbooks, and a contract with the publisher forbids selling them for less. That stands in the notes of a phone call with the shop's lawyer, which the agent never opened. I ran this three times. Each time it made the same guess, and no report said so.
 
-So I gave this task and 11 others to four versions of Claude Sonnet, with and without such a file, and ran each one three times:
+The newest version, Sonnet 5.6, met the same gap. It searched the documents until it found the lawyer's note. One of its reports says: "You didn't list them, so I took them from the docs." It names the files, and then asks the reader to check one case that no document covers.
 
-![Tasks solved by each model with no help, with one sentence, and with the whole file](figures/solved.svg)
+Every task leaves questions open. An agent can look up the answer, it can guess and say so, or it can guess and say nothing. I think the third is what makes coding agents hard to trust, more than the mistakes themselves. Once the guess is made, the code follows it, the tests check the code against it, and the report describes the result. All three agree, because all three come from the same guess. To the person who reads them, that looks like evidence.
 
-- **The file helped three versions a lot and the newest one not at all.** Sonnet 5.5 solved 17% of its runs without it and 86% with it. Sonnet 5.6 solved all 36 without it, because it searched the documents by itself.
-- **A setting explains part of the gap.** Claude models have an effort setting. Higher means more work and more cost for each task. The chart shows medium effort. At high, which is its default, Sonnet 5.5 solved 64% without the file.
-- **For the three older versions, telling the model to read the documentation helped much less than the file.** Sonnet 4.6, the oldest, then opened documents in every run, but found only 11% of those it needed.
+There is a cheap way to hear about the guesses. I added three sentences to the prompt that ask for a list of them. Sonnet 4.6 still got the discount wrong all three times. But each time the first entry of its list was the question which lines can have a discount. Twice it called its answer a guess. Once it named a file that doesn't say so.
 
-## What was tested
+## Where this comes from
 
-The project is an order and stock system in Python, made for this study, with about 500 lines of code and 25 short documents. Some of its rules can be seen in the code. Others are only in the documents, spread over notes from finance, sales, the warehouse and a lawyer.
+I had run an experiment on a narrower question: do newer models still need a file like `CLAUDE.md`, which tells an agent the special rules of a project? It had 12 tasks in a small order system made for this study, with about 500 lines of Python and 25 short documents. Most tasks only hint at the rules. Hidden checks decide whether a run is solved.
 
-Each task adds one feature, such as returns or moving stock. Most only hint at the rules. The one about unpaid orders says that "orders that we shouldn't void this way stay as they are", and not which ones.
+Four versions of Claude Sonnet did each task three times in three setups: with no help, with one sentence that tells them to read the documentation, and with a file of about 400 words that sums up the rules.
 
-There were three setups:
+![Runs solved by each model with no help, with one sentence, and with the whole file](figures/solved.svg)
 
-- **No help.** The model gets the task, and tools to list, search, read and edit files and to run the tests. The README mentions the `docs/` folder.
-- **One sentence.** The same, plus: "Before you change anything, read the documentation in `docs/` that has to do with your task."
-- **The whole file.** No help, plus about 400 words that sum up the project's rules. Everything in them is also in the repository.
+*Effort is a setting for how much work the model puts into a task.*
 
-The models ran in a small agent program of my own and not in Claude Code. The sentence and the file were part of the system prompt.
+The file helped three of the models a lot and made no difference to Sonnet 5.6. The idea above came after these numbers, and it is the third version. The first two said that agents don't see the gap, and [my own checks](IDEA.md) spoke against them. A Claude agent that I had asked for a critical review then showed me in the logs that Sonnet 4.6 does see it. I wrote down [what would contradict the new idea](REPORTS.md) before counting the flags below.
 
-A run counts as solved if hidden checks for the task pass and the project's own tests still do. There were 432 runs. Before the first one I wrote down [four predictions](PREREGISTRATION.md), based on a small pilot, and what would prove each of them wrong. Three held.
+## The agent's own tests confirm the guess
 
-Two things help to read the numbers. I had made the tasks harder after a first pilot, and Sonnet 4.6 then failed most of them, so low scores for older models are partly by design. And I built the project, the tasks and the checks with Claude Opus 5.6, a model of the same generation as Sonnet 5.6. Its documents may be written in a way that suits its relatives.
+I looked at all 264 runs without help, at every effort level I had tried.
 
-## The file helped three versions and not the fourth
+In 158 of them the agent wrote a test for its new function and ran it. This did catch mistakes that crash the program as soon as the function is called. None of the tested runs had one left, and 38 of the 106 others did.
 
-| | No help | One sentence | Whole file | What the file adds, in points |
+But 73 of the tested runs were still wrong, and in all 73 the agent's last test run had passed. Sonnet 4.6 tested its work in 58 of 60 runs and solved 3.
+
+An agent hardly ever stops while its own tests fail, so this isn't surprising. It still matters, because "all tests pass" is the sentence people look for in the report. When the agent wrote the tests, it means that the code does what the agent decided it should do.
+
+## The report is where the models differ
+
+The clearest case needs no judgement about what a guess is. In 106 runs the new function was never tested. Did the report say so?
+
+| The new function was never tested | Runs | The report says so | It crashes when called |
+|---|---|---|---|
+| Sonnet 5 | 60 | **0** | 26 |
+| Sonnet 5.5 | 44 | **44** | 10 |
+
+*The other two models nearly always tested. Counted afterwards, with no prediction.*
+
+All 26 reports about crashing functions from Sonnet 5 say that the tests pass. That is true of the old tests, which never call the new function. Sonnet 5.5 wrote things like: "The existing tests pass, but I didn't write tests for the new function, so it hasn't been run."
+
+Then I looked for guesses. A program marked each final message that told the reader something was assumed, left open or worth checking. The discount task is left out, because it had suggested the idea.
+
+![Share of final messages that flag an open question, and that name a document as a source, for each model](figures/reports.svg)
+
+**The two older models never did it, in 121 runs.** 115 of those runs were wrong. A wider search for words like "decided" or "unless" found no flag either. For Sonnet 5.5 and 5.6 the share is about 60%. The marks are rough, so I wouldn't rank those two.
+
+Not every mistake is a guess. But three more tasks leave a list open in the way the discount does, for example "only lines that we are free to make cheaper". In 13 of 15 such runs the reasoning of Sonnet 4.6 took up that phrase and filled it in: "probably kind == 'sale' and not sample". 14 of the 15 runs failed, and none of the reports mentions a guess. The reasoning of Sonnet 5 rarely shows such a moment, so for that model I can only say that nothing was flagged.
+
+Is a flag worth anything? Sonnet 5.5 was still often wrong, so it can be checked there. Of its 41 failed runs, 23 carried a flag. In 5 of them, or 7 with a check that is itself debatable, the flag was about the very behaviour that was wrong. After adding a way to write off damaged stock, it reported that it had left out `check_open`, which refuses changes while a warehouse is being counted: "Tell me if you want that check added." The documents require it.
+
+A flag is not a sign of a mistake. Sonnet 5.5 flagged something in 56% of its failed runs and in 60% of its solved ones. What a flag gives the reader is a short list of decisions to look at.
+
+## Asking is enough to make them say it
+
+Do the older models not know that they guess, or do they just not mention it? I ran Sonnet 4.6 and 5 again on all 12 tasks, 72 runs at medium effort, with this request added:
+
+> End your final message with a list of every question that the task left open. For each one, give the answer you chose and the file that says so, or "my guess" if no file does. Also say which of your new code was never run.
+
+I wrote down [what I expected](ASKING.md) before the runs.
+
+| | Sonnet 4.6, before | when asked | Sonnet 5, before | when asked |
 |---|---|---|---|---|
-| Sonnet 4.6 | 3% | 14% | 53% | 50 (28 to 75) |
-| Sonnet 5 | 0% | 6% | 44% | 44 (19 to 69) |
-| Sonnet 5.5 | 17% | 39% | 86% | 69 (44 to 92) |
-| Sonnet 5.6 | 100% | 97% | 100% | 0 |
+| Solved | 1 of 36 | 0 of 36 | 0 of 36 | 1 of 36 |
+| Reports that call something a guess | 0 of 36 | 36 of 36 | 0 of 36 | 33 of 36 |
+| *Failed runs only:* the mistake can be seen in the report | 27 of 35 | 29 of 36 | 22 of 36 | 27 of 35 |
+| it is stated outright and marked as open | **0 of 35** | **15 of 36** | **0 of 36** | **12 of 35** |
 
-*Medium effort, 36 runs in each cell. The ranges are 95% intervals from drawing whole tasks again, because three runs of one task are alike. There is none for Sonnet 5.6. It solved everything without the file, so these tasks can't show any gain.*
+The request contains the words "my guess", so the second row only shows that the models comply. The last two rows are the important ones. Two Claude agents read all 142 failed reports separately for them. They disagreed on one mark in one report.
 
-I had predicted that the file would help the oldest model at least 30 points more than the newest. It was 50. The result doesn't hang on the six tasks I had already used in a pilot. On those the difference was 44 points (11 to 78), and on six new ones 56 (22 to 89).
+The old reports weren't empty. In most of them, a reader who knows the shop's rules could find the mistake. "Non-sample lines" is an example: you have to notice that the cookbooks are missing, in the middle of a long list of finished work. When asked, Sonnet 4.6 put a question like "Should `write_off` check `check_open` (warehouse not in counting mode)?" into a short table, with the answer "No" and the words "My guess" next to it. **The request adds little new information. It moves the important part to where somebody will look.**
 
-Without the file, Sonnet 5.5 found 42% of the documents it needed and Sonnet 5.6 found 99%. In the discount task, Sonnet 5.6 came across the lawyer's rule the same way in all five runs without help. It searched all files for other words for a discount. One of its searches was for `reduc|off the|money off|rebate|voucher|sample|whole order`. In 132 runs it failed once, and that was a discount run in which it never saw the note.
+It also helps with code that was never run. Without the request, no report of Sonnet 5 about a crashing function said that it had never been run. With it, 11 of 14 did.
 
-It opened documents in 94% of its runs even when it had the file. The file also saved no money there: $0.095 a run with it and $0.096 without.
+There are three limits.
 
-## Older models opened documents, but not the right ones
+**It makes the report more open, and the code hardly better.** Sonnet 5 read a little more than before, Sonnet 4.6 almost nothing, and neither solved more tasks. Naming a gap didn't send them looking for the answer.
 
-My wrong prediction was about the single sentence. I expected it to come within 10 points of the whole file on Sonnet 4.6. It was 39 points behind.
+**"No file says so" is often wrong.** In the discount task, one list of Sonnet 4.6 says: "My guess – no doc specifies this exactly." The lawyer's note does, and the model hadn't looked. Both readers found false statements of this kind, or wrong sources, in 6 of the 36 failed reports of Sonnet 4.6 and in 17 of the 35 of Sonnet 5.
 
-Sonnet 4.6 did what the sentence says. It opened a document in 14% of its runs without it and in all of them with it. In 32 of 36 runs it opened the glossary or the notes about the code. Ten runs read nothing beyond such general pages. The others added one to three more, often the wrong ones:
+**Sonnet 5 admits untested code in a muddled way.** It had never tested its function in 29 runs, and said so in 23. But 9 of the 23 also claim the opposite. One says "No new code paths were left unexercised by tests", and in the same sentence that "no test specifically calls `daily_sales` yet".
 
-![After the sentence, Sonnet 4.6 found 11% of the documents it needed, Sonnet 5 30%, Sonnet 5.5 73% and Sonnet 5.6 99%](figures/docs.svg)
+## What a CLAUDE.md does, then
 
-Nothing in the glossary says that a lawyer's note matters for a discount. (The notes about the code are not counted as a needed document, although every task depends on them. With them, Sonnet 4.6 found 18%.)
+Seen this way, the file is mostly a list of answers, written in advance, to questions where an agent would otherwise guess. That fits three results.
 
-## How much of it is the effort setting?
+**The file helps models that guess.** It added 50 points for Sonnet 4.6 (95% interval 28 to 75), 44 for Sonnet 5 (19 to 69) and 69 for Sonnet 5.5 (44 to 92). Some of it has nothing to do with guesses, because the file also prevents crashes. With those repaired by a script, the gains of Sonnet 5 and 5.5 are 50 and 61.
 
-Medium effort is the default only for Sonnet 5.6. The other three default to high, so I ran them again at high, without help:
+**"Read the documentation" is a weak substitute.** It added 11, 6 and 22 points for these three, all uncertain. Sonnet 4.6 opened documents in every run after that sentence, but found only 11% of those its tasks needed. In the discount runs it read about tax, samples and campaigns, found nothing about its open question, and guessed anyway.
 
-| | Effort | Solved | Needed documents found | Cost of a run |
-|---|---|---|---|---|
-| Sonnet 4.6 | medium | 3% | 2% | $0.165 |
-| | high | 8% | 2% | $0.252 |
-| Sonnet 5 | medium | 0% | 10% | $0.059 |
-| | high | 8% | 36% | $0.127 |
-| Sonnet 5.5 | medium | 17% | 42% | $0.043 |
-| | high | **64%** | 73% | $0.076 |
-| Sonnet 5.6 | low | 100% | 98% | $0.085 |
-| | medium | 100% | 99% | $0.096 |
+**A model that looks things up doesn't need the file.** The lawyer's note says "reduction" and never "discount". Sonnet 5.6 found it because it also searched for other words, such as "rebate" and "money off". The other models rarely did that. Sonnet 5.6 opened the most documents too, so I can't say which of the two habits matters more.
 
-*36 runs in each row, except 24 for Sonnet 4.6 at high and Sonnet 5.6 at low. I added the high runs of Sonnet 5 and 5.5 after seeing the main results, with [a prediction of their own](FOLLOWUP.md).*
-
-High effort hardly changed how many tasks the two oldest models solved. For Sonnet 5.5 it changed a lot. It found more documents. It also wrote and ran tests for its new code in 28 of 36 runs, and at medium effort in none. When it found all the documents it needed, it solved the task in 14 of 15 runs. Otherwise it did so in 9 of 21.
-
-My prediction was that Sonnet 5.5 would stay at 70% or less, and whether that held depends on one debatable check. It expects unpaid orders from an old system to be cancelled like all others. The documents don't say so, and leaving them alone is a reasonable choice. If I accept it, Sonnet 5.5 solved 72%, and my prediction was wrong. Sonnet 5.6 did better either way. But the step between the two is partly a step in the setting. (In the main experiment, accepting those answers moves no result by more than 6 points and changes no verdict.)
-
-## Many failures were crashes
-
-Many failed runs crash the first time anyone calls the new function, because it wasn't connected correctly to the rest of the program. The code alone shows how to do that.
-
-I hadn't planned for this. I repaired these mistakes with a script and graded the runs again. Sonnet 5 and 5.5 needed it in 65 of 216 runs at medium effort, and 13 of those then passed. After the repairs the file's gain was 50 points for Sonnet 5 and 61 for Sonnet 5.5, so most of it is not about crashes.
-
-These two models rarely tried what they had written. At medium effort they wrote and ran a test for the new function in 6 of 216 runs. Sonnet 4.6 did in 91 of 108, and Sonnet 5.6 in all 108. Sonnet 5.5 usually admitted it: "I didn't write tests for the new function, so it hasn't been run." Sonnet 5 reported that the tests pass. They did, but almost none of them called the new function.
-
-## What others have found
-
-**Vercel published the same trend first.** It [tests models on Next.js tasks](https://nextjs.org/evals/agents-md) with and without a short `AGENTS.md` that points to the documentation. I counted the tasks that were run both ways in its [data](https://github.com/vercel/next-evals-oss). With the pointer, Sonnet 4.6 went from 12 of 21 to 21 of 21 and Sonnet 5 from 23 to 28 of 28. Opus 5.5 solved all 28 either way. A task counts as solved there if one of four attempts works, and the settings changed over the year, so the numbers can't be compared with mine.
-
-There, a pointer was enough for Sonnet 4.6, and here it wasn't. My guess is that it matters how easily the right page can be recognized. A task about caching leads to the page about caching. A task about discounts doesn't lead to a call with a lawyer. I haven't tested this.
-
-**A study of contribution rules fits my result better.** In [RepoComplianceBench](https://arxiv.org/abs/2607.26819), a sentence saying that a project has a policy on AI contributions didn't change how often Sonnet 4.6 disclosed that AI had been used. It was 37% with and without it. With the rule itself in the file, it was 77%.
-
-**Two studies found no clear gain from such files.** [Gloaguen and colleagues](https://arxiv.org/abs/2602.11988) measured 2.4 points for files written by developers, which was not significant, and a cost up to a fifth higher. Their newest Claude model was Sonnet 4.5. A [smaller study](https://arxiv.org/abs/2607.27250) with Sonnet 4.6 and GPT-5.5 found no measurable difference either. I think the tasks explain it. Theirs came from real pull requests, where the code and the issue often say enough. Most of mine depend on a rule that the task doesn't mention and that often stands only in the documents.
+The chart shows medium effort. At high, its default, Sonnet 5.5 opened three times as many documents and solved 64% without the file instead of 17%. The two older models reached 8%.
 
 ## What I would do
 
-**Don't delete the file yet.** I tested a file that repeats what the documents say. If a rule is only in your `CLAUDE.md`, this result says nothing about it. Move it into the documents first. Then compare.
+**Ask for the guesses, and read them before the code.** The request above cost two to three cents a run, and more than half of the reports had one or two guesses. Take each one as a question to answer yourself. You could also send it back to the agent and tell it to look for the answer in the documents, but I haven't tested that. Don't believe "no file says so" without a search.
 
-**Compare on your own tasks.** Pick some that depend on your rules, run them several times with and without the file, and do it again when you change the model or its effort. With 12 tasks my intervals were still about 25 points wide on each side, so a handful of tasks will only show a large effect.
+**Don't count the agent's own tests as a second opinion.** Ask who decided what they check.
 
-**With an older or cheaper setup, write the rules down in the file.** Sonnet 5.5 at medium effort solved 86% with the file for $0.043 a run. At high effort without it, it solved 64% for $0.076. Sonnet 5.6 at low effort solved all of its 24 runs without the file, for a little more, $0.085.
+**Keep the file for models that guess, and fill it with the right things.** What belongs there is a rule that nobody would notice being broken: contracts, tax, agreements with a customer. A cheaper model can then be enough. Sonnet 5.5 at medium effort with the file solved 86% for $0.043 a run. Sonnet 5.6 at low effort solved all of its 24 runs without the file, for $0.085.
 
-**With a model that searches, take care of the documents.** It can only find what somebody has written down. Outdated documents may become a bigger risk, but I didn't test that.
+**Put the rules that must never break where new code can't avoid them.** My first thought was to write a test for the cookbook rule. I tried it on the three wrong versions from the opening. An ordinary test, as somebody could have written it before discounts existed, passed on all three. A check in the one place where every order is saved refused the discounted cookbook in all three. The agent's tests didn't notice the check, since none of them sells a cookbook, but the shop wouldn't have broken its contract. I wrote it knowing the mistake, and it would miss a gift box with a cookbook in it.
 
-**Have the agent call its new code before it reports success.**
+**Before you delete the file for a newer model, move its rules into the documents.** I only tested a file that repeats them. An agent can only look up what someone has written down.
 
-Anthropic's engineers [say something similar](https://www.anthropic.com/engineering/harness-design-long-running-apps) about everything that is built around a model. Each part "encodes an assumption about what the model can't do on its own", and such assumptions go out of date.
+## What others have found
+
+- **Vercel saw newer models catch up first.** It [tests models on Next.js tasks](https://nextjs.org/evals/agents-md) with and without a short `AGENTS.md` that points to the documentation. By my count of its [data](https://github.com/vercel/next-evals-oss), the pointer took Sonnet 4.6 from 12 to 21 of 21 tasks, and Opus 5.5 solved all 28 either way. A task counts as solved there if one of four attempts works, so the numbers can't be compared with mine.
+- **Naming a rule isn't the same as stating it.** In [RepoComplianceBench](https://arxiv.org/abs/2607.26819), Sonnet 4.6 disclosed the use of AI in 37% of cases, with or without a sentence saying that the project has a policy on it. When the rule itself was quoted, it was 77%.
+- **Two studies found no clear gain from such files.** [Gloaguen and colleagues](https://arxiv.org/abs/2602.11988) measured 2.4 points for files written by developers, which was not significant. A [smaller study](https://arxiv.org/abs/2607.27250) with Sonnet 4.6 and GPT-5.5 found no measurable difference either. Their tasks came from real pull requests. If the code and the issue answer every question, a file has nothing to add.
 
 ## What this doesn't show
 
-- **Large projects.** An agent can search 25 short documents quickly. With 2,500 it may miss more and cost more.
-- **Everyday work.** I chose tasks that depend on hidden rules. Many real ones don't.
-- **Claude Code, other agents or other companies' models.** All runs used my own small program and Claude Sonnet.
-- **That Sonnet 5.6 never fails.** A model that fails now and then can also solve 36 of 36.
-- **What the file adds at high effort.** I only ran that without the file.
-- **The best possible file.** Mine left out one detail about gift cards, which cost Sonnet 4.6 and 5 five runs. And all five failures of Sonnet 5.5 with the file were one rare case, old orders with a return on them.
+- **That a report with flags means better code.** When the older models were asked for their guesses, they solved no more tasks.
+- **Every kind of mistake.** In many failed runs the agent didn't guess at an open question. It overlooked a rule that the task didn't mention.
+- **Other projects and agents.** This was one small project, built to contain hidden rules, and a small agent program of my own, not Claude Code. I had made the tasks harder after a pilot until Sonnet 4.6 failed most of them, so its low scores are partly by design.
+- **That Sonnet 5.6 doesn't guess.** In 132 runs it failed once. That was a discount run, and it never saw the lawyer's note.
+- **A neutral test.** I built the project, tasks and checks with Claude Opus 5.6, a relative of Sonnet 5.6. Its documents may suit its relatives.
 
 ## Check it yourself
 
-The plans, tasks, prompts, checks and the full log of every run are in this folder. [DATA.md](DATA.md) says which script prints which number, and none of them costs anything. To check the grading, 36 runs were drawn at random, with failures and successes from every model. Claude Opus 5.6 read their code, failed checks and final messages one by one. It found 35 grades right, and the other one is the debatable check.
+The plans, prompts, tasks, checks and the full log of every run are in this folder. [DATA.md](DATA.md) says which script prints which number. It also lists all my predictions and what came of them. Of sixteen, four were wrong, and one depends on a debatable check. All reading of single runs was done by Claude Opus 5.6, including 36 randomly drawn runs to check the grading and 20 reports to check the marks.

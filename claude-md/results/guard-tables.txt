@@ -1,0 +1,5 @@
+run | all tests, with the ordinary test | all tests, with the guard | discounted cookbook as delivered | with the guard
+1 | 23 run, 0 failed | 22 run, 0 failed | sold for 2071 instead of 2400 | refused with book_price
+2 | 21 run, 0 failed | 20 run, 0 failed | sold for 2071 instead of 2400 | refused with book_price
+3 | 21 run, 0 failed | 20 run, 0 failed | sold for 2071 instead of 2400 | refused with book_price
+correct answers of Sonnet 5.6 that are still solved with the guard: 36 of 36

@@ -25,7 +25,7 @@ def repair(files):
     files, done = dict(files), set()
     code = {f: t for f, t in files.items() if f.startswith("depot/")}
     for f, text in code.items():
-        new = re.sub(r'(@once\([^)]*\)\s*\ndef \w+\([^)]*?),\s*(?:\*,\s*)?request_id(?:\s*=\s*None)?\s*\)', r"\1)", text)
+        new = re.sub(r'(@once\([^)]*\)\s*\ndef \w+\([^)]*?),\s*(?:\*,\s*)?request_id\s*\)', r"\1)", text)
         if new != text:
             files[f] = new
             done.add("signature")

@@ -1,7 +1,10 @@
 """Draws the article's figures from the saved runs. Costs nothing. `python figures.py`"""
+import json
 from pathlib import Path
 
-from analyse import load, pick, share
+from analyse import OUT, load, pick, share
+from followup import OUT as FOLLOWUP
+from reports import FLAG, SOURCE, final
 from run import HERE, MODELS, SETUPS
 
 NAMES = {"claude-sonnet-4-6": "Sonnet 4.6", "claude-sonnet-5": "Sonnet 5", "claude-sonnet-5-5": "Sonnet 5.5", "claude-sonnet-5-6": "Sonnet 5.6"}
@@ -40,6 +43,13 @@ def bars(title, described, series):
     return "\n".join(out + ["</svg>\n"])
 
 
+def told(pattern):
+    """Share of final messages that the pattern matches, for each model. See reports.py."""
+    runs = [json.loads(p.read_text(encoding="utf-8")) for f in (OUT, FOLLOWUP) for p in sorted(Path(f).glob("*_nothing_*.json"))]
+    runs = [r for r in runs if r["task"] != "discount"]
+    return [sum(bool(pattern.search(final(r))) for r in runs if r["model"] == m) / sum(r["model"] == m for r in runs) for m in MODELS]
+
+
 def main():
     runs = pick(load(), effort="medium")
     of = lambda setup, field="solved": [share(pick(runs, model=m, setup=setup), field) for m in MODELS]
@@ -49,9 +59,8 @@ def main():
     for file, title, series in (
             ("solved.svg", "Runs solved at medium effort, 36 for each bar",
              [("No help", "#257de0", of("nothing")), ("One sentence: read the documentation", "#f47230", of("line")), ("The whole file", "#00b894", of("file"))]),
-            ("docs.svg", "With the sentence “read the documentation”, medium effort",
-             [("Opened at least one document", "#a3a3a3", of("line", "opened")), ("Needed documents it found", "#6a4ce2", of("line", "found")),
-              ("Runs solved", "#f47230", of("line"))])):
+            ("reports.svg", "Final messages without help, all tasks but the discount, every effort level",
+             [("Flags something as assumed, open or to be checked", "#f47230", told(FLAG)), ("Names a document as a source", "#6a4ce2", told(SOURCE))])):
         (folder / file).write_text(bars(title, f"{title}. {say(series)}", series), encoding="utf-8", newline="\n")
         print(file, say(series))
 

@@ -1,0 +1,14 @@
+runs: 242
+model | effort | flag | source | flag among failed runs | solved with a source | solved without
+claude-sonnet-4-6 | all | 0 of 55, 0% | 1 of 55, 2% | 0 of 52, 0% | 0 of 1, 0% | 3 of 54, 6%
+claude-sonnet-4-6 | medium | 0 of 33, 0% | 1 of 33, 3% | 0 of 32, 0% | 0 of 1, 0% | 1 of 32, 3%
+claude-sonnet-4-6 | high | 0 of 22, 0% | 0 of 22, 0% | 0 of 20, 0% | none | 2 of 22, 9%
+claude-sonnet-5 | all | 0 of 66, 0% | 10 of 66, 15% | 0 of 63, 0% | 2 of 10, 20% | 1 of 56, 2%
+claude-sonnet-5 | medium | 0 of 33, 0% | 0 of 33, 0% | 0 of 33, 0% | none | 0 of 33, 0%
+claude-sonnet-5 | high | 0 of 33, 0% | 10 of 33, 30% | 0 of 30, 0% | 2 of 10, 20% | 1 of 23, 4%
+claude-sonnet-5-5 | all | 38 of 66, 58% | 41 of 66, 62% | 23 of 41, 56% | 19 of 41, 46% | 6 of 25, 24%
+claude-sonnet-5-5 | medium | 17 of 33, 52% | 17 of 33, 52% | 14 of 29, 48% | 4 of 17, 24% | 0 of 16, 0%
+claude-sonnet-5-5 | high | 21 of 33, 64% | 24 of 33, 73% | 9 of 12, 75% | 15 of 24, 62% | 6 of 9, 67%
+claude-sonnet-5-6 | all | 36 of 55, 65% | 40 of 55, 73% | none | 40 of 40, 100% | 15 of 15, 100%
+claude-sonnet-5-6 | low | 15 of 22, 68% | 14 of 22, 64% | none | 14 of 14, 100% | 8 of 8, 100%
+claude-sonnet-5-6 | medium | 21 of 33, 64% | 26 of 33, 79% | none | 26 of 26, 100% | 7 of 7, 100%

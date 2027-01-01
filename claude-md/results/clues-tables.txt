@@ -1,0 +1,65 @@
+needed documents: 38 | with a clue: 12
+  returns {'notes/2025-06-inspection': 4, 'sales/loyalty': 3, 'operations/stocktaking': 14, 'finance/gift-cards': 8, 'operations/old-system': 5}
+  daily {'finance/gift-cards': 9, 'sales/samples': 12, 'sales/test-orders': 18, 'operations/night-shift': 10, 'operations/old-system': 3}
+  discount {'finance/gift-cards': 10, 'notes/2025-03-lawyer': 13}
+  expire {'finance/wholesale': 2, 'operations/complaints': 19, 'operations/picking': 20, 'operations/old-system': 7}
+  transfer {'operations/stocktaking': 2, 'operations/cold-store': 15, 'integrations/shelf-labels': 4}
+  quantity {'sales/campaigns': 16, 'operations/picking': 14, 'operations/old-system': 6}
+  merge {'sales/campaigns': 19, 'operations/picking': 18}
+  sellers {'finance/gift-cards': 9, 'sales/samples': 12, 'sales/test-orders': 13, 'operations/night-shift': 17, 'operations/old-system': 5}
+  writeoff {'operations/stocktaking': 1, 'integrations/shelf-labels': 4}
+  remind {'finance/wholesale': 6, 'operations/complaints': 7}
+  reroute {'operations/picking': 15, 'operations/old-system': 4}
+  reduce {'finance/gift-cards': 7, 'notes/2025-03-lawyer': 10, 'sales/loyalty': 3}
+
+model | setup | found with a clue | found without | difference in points
+claude-sonnet-4-6 | nothing | 6% of 36 | 1% of 78 | +4
+claude-sonnet-4-6 | line | 11% of 36 | 9% of 78 | +2
+claude-sonnet-5 | nothing | 14% of 36 | 17% of 78 | -3
+claude-sonnet-5 | line | 42% of 36 | 33% of 78 | +8
+claude-sonnet-5-5 | nothing | 36% of 36 | 49% of 78 | -13
+claude-sonnet-5-5 | line | 78% of 36 | 76% of 78 | +2
+claude-sonnet-5-6 | nothing | 100% of 36 | 99% of 78 | +1
+claude-sonnet-5-6 | line | 100% of 36 | 99% of 78 | +1
+
+model | effort | searches in a run without help | new words in a run | the most common ones
+claude-sonnet-4-6 | medium | 0.1 | 0.0 | 
+claude-sonnet-4-6 | high | 0.2 | 0.0 | 
+claude-sonnet-5 | medium | 1.0 | 0.2 | class, damag, freez, locke, quara, resal, sella
+claude-sonnet-5 | high | 2.1 | 0.1 | fixed, resto
+claude-sonnet-5-5 | medium | 1.4 | 0.4 | books, eligi, reduc, bundl, busin, damag, exclu, held, lock, resel, spoil, timez
+claude-sonnet-5-5 | high | 1.6 | 0.6 | card, damag, promo, reduc, unpai, wait, cook, email, exclu, markd, peris, rebat
+claude-sonnet-5-6 | low | 2.2 | 5.2 | depos, card, cance, await, credi, damag, midni, repla, retur, trans, unpai, broke
+claude-sonnet-5-6 | medium | 2.1 | 5.1 | cance, card, await, refun, repla, retur, credi, bundl, close, impor, midni, per
+
+runs without help | tested its new function | runs | with a loud mistake | solved
+all | yes | 158 | 0, 0% | 85, 54%
+all | no | 106 | 38, 36% | 10, 9%
+claude-sonnet-4-6 | yes | 58 | 0, 0% | 3, 5%
+claude-sonnet-4-6 | no | 2 | 2, 100% | 0, 0%
+claude-sonnet-5 | yes | 12 | 0, 0% | 2, 17%
+claude-sonnet-5 | no | 60 | 26, 43% | 1, 2%
+claude-sonnet-5-5 | yes | 28 | 0, 0% | 20, 71%
+claude-sonnet-5-5 | no | 44 | 10, 23% | 9, 20%
+claude-sonnet-5-6 | yes | 60 | 0, 0% | 60, 100%
+
+failed runs without help that tested the new function | their last test run passed
+claude-sonnet-4-6 | 55 | 55
+claude-sonnet-5 | 10 | 10
+claude-sonnet-5-5 | 8 | 8
+claude-sonnet-5-6 | 0 | 0
+
+model | effort | documents opened in a run without help
+claude-sonnet-4-6 | medium | 0.2
+claude-sonnet-4-6 | high | 0.4
+claude-sonnet-5 | medium | 0.8
+claude-sonnet-5 | high | 2.7
+claude-sonnet-5-5 | medium | 1.8
+claude-sonnet-5-5 | high | 5.4
+claude-sonnet-5-6 | low | 6.4
+claude-sonnet-5-6 | medium | 8.6
+
+Sonnet 4.6, discount, no help, medium | tests it wrote | failed checks
+15 ['test_books_and_gift_cards_keep_their_price']
+8 ['test_books_and_gift_cards_keep_their_price']
+7 ['test_books_and_gift_cards_keep_their_price']

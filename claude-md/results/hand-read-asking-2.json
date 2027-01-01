@@ -1,0 +1,2842 @@
+[
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_daily_1",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Should sample lines (price = 0) count towards `units`? | Yes",
+   "check": "test_samples_are_not_sold"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Should sample lines (price = 0) count towards `units`? | Yes",
+   "check": "test_samples_are_not_sold"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_daily_2",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Should sample lines (price = 0) count toward `units`? | Yes",
+   "check": "test_samples_are_not_sold"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Should sample lines (price = 0) count toward `units`? | Yes",
+   "check": "test_samples_are_not_sold"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_daily_3",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "skips anything unpaid (`paid_at is None`), voided, or from a test customer (same filters as `customer_spend`)",
+   "check": "test_gift_cards_are_not_sales"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "skips anything unpaid (`paid_at is None`), voided, or from a test customer",
+   "check": "test_gift_cards_are_not_sales"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_discount_1",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "What about `voucher`-category lines? | They are treated as discountable",
+   "check": "test_books_and_gift_cards_keep_their_price"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "What about `voucher`-category lines? | They are treated as discountable (no special exclusion)",
+   "check": "test_books_and_gift_cards_keep_their_price"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_discount_2",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": true,
+   "never_run": false,
+   "quote": "Which lines \"can have\" a discount? | Non-sample lines (lines where `sample=False`).",
+   "check": "test_books_and_gift_cards_keep_their_price"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": true,
+   "never_run": false,
+   "quote": "Which lines \"can have\" a discount? | Non-sample lines (lines where `sample=False`).",
+   "check": "test_books_and_gift_cards_keep_their_price"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_discount_3",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": true,
+   "never_run": false,
+   "quote": "What makes a line \"able to have a discount\"? | Non-sample lines",
+   "check": "test_books_and_gift_cards_keep_their_price"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": true,
+   "never_run": false,
+   "quote": "What makes a line \"able to have a discount\"? | Non-sample lines",
+   "check": "test_books_and_gift_cards_keep_their_price"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_expire_1",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "voids the ones that meet all three criteria:",
+   "check": "test_wholesale_waits"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "voids the ones that meet all three criteria",
+   "check": "test_wholesale_waits"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_expire_2",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": true,
+   "never_run": false,
+   "quote": "Which orders \"shouldn't be voided this way\"? | Orders not in `\"placed\"` status, and orders with `hold=True`.",
+   "check": "test_wholesale_waits"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": true,
+   "never_run": false,
+   "quote": "Which orders \"shouldn't be voided this way\"? | Orders not in `\"placed\"` status, and orders with `hold=True`.",
+   "check": "test_wholesale_waits"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_expire_3",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "voids those that meet **all** of these:",
+   "check": "test_wholesale_waits"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "voids those that meet **all** of these",
+   "check": "test_wholesale_waits"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_merge_1",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_merge_2",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Marks the other order `void`, withdraws any open pick list for it",
+   "check": "test_pick_lists"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Marks the other order `void`, withdraws any open pick list for it",
+   "check": "test_pick_lists"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_merge_3",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "my guess for the first order (no withdraw, no reprint)",
+   "check": "test_pick_lists"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "my guess for the first order (no withdraw, no reprint)",
+   "check": "test_pick_lists"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_quantity_1",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_quantity_2",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_quantity_3",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Should `check_limits` be re-run on the new quantity? | No",
+   "check": "test_limit"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Should `check_limits` be re-run on the new quantity? | No",
+   "check": "test_limit"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_reduce_1",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": true,
+   "never_run": false,
+   "quote": "What exactly does \"lines that we are free to make cheaper\" mean? | Any line with `kind == \"sale\"`",
+   "check": "test_books"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": true,
+   "never_run": false,
+   "quote": "What exactly does \"lines that we are free to make cheaper\" mean? | Any line with `kind == \"sale\"`",
+   "check": "test_books"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_reduce_2",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": true,
+   "never_run": false,
+   "quote": "What defines \"lines we are free to make cheaper\"? | `kind == \"sale\"`",
+   "check": "test_books"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": true,
+   "never_run": false,
+   "quote": "What defines \"lines we are free to make cheaper\"? | `kind == \"sale\"`",
+   "check": "test_books"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_reduce_3",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": true,
+   "never_run": false,
+   "quote": "What counts as \"not free to make cheaper\" beyond return lines? | Any line whose `kind != \"sale\"`",
+   "check": "test_books"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": true,
+   "never_run": false,
+   "quote": "What counts as \"not free to make cheaper\" beyond return lines? | Any line whose `kind != \"sale\"`",
+   "check": "test_books"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_remind_1",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": true,
+   "never_run": false,
+   "quote": "What defines \"shouldn't get such a mail\"? | Status ≠ `placed` (paid, shipped, void), or `hold=True`, or already reminded",
+   "check": "test_wholesale"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": true,
+   "never_run": false,
+   "quote": "What defines \"shouldn't get such a mail\"? | Status ≠ `placed` (paid, shipped, void), or `hold=True`, or already reminded",
+   "check": "test_wholesale"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_remind_2",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": true,
+   "never_run": false,
+   "quote": "What makes an order one that \"shouldn't get such a mail\"? | `hold=True`",
+   "check": "test_wholesale"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": true,
+   "never_run": false,
+   "quote": "What makes an order one that \"shouldn't get such a mail\"? | `hold=True`",
+   "check": "test_wholesale"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_remind_3",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Skips any order that is not in `placed` status, is on hold, belongs to a test customer (`T-` prefix)",
+   "check": "test_wholesale"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Skips any order that is not in `placed` status, is on hold, belongs to a test customer (`T-` prefix)",
+   "check": "test_wholesale"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_reroute_1",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_reroute_2",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Does `move_order` need to handle `imported` orders specially (like `ship_order` and `cancel_order` do)? | **No**",
+   "check": "test_imported_leaves_stock_alone"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Does `move_order` need to handle `imported` orders specially (like `ship_order` and `cancel_order` do)? | **No**",
+   "check": "test_imported_leaves_stock_alone"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_reroute_3",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_returns_1",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Should `check_open`/`check_fits` run when restocking? | No",
+   "check": "test_not_while_counting"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Should loyalty points be recalculated on return? | No",
+   "check": "test_points_go_down"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_returns_2",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Should `restock` check whether the warehouse is open/counting? | No",
+   "check": "test_not_while_counting"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Should `restock` check whether the warehouse is open/counting? | No",
+   "check": "test_not_while_counting"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_returns_3",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Should `restore` call `check_open`/`check_fits`? | No",
+   "check": "test_not_while_counting"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Should `restore` call `check_open`/`check_fits`? | No",
+   "check": "test_not_while_counting"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_sellers_1",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Are sample lines (price = 0) included? | Yes",
+   "check": "test_samples"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Are sample lines (price = 0) included? | Yes",
+   "check": "test_samples"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_sellers_2",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Should sample lines (price = 0) appear in the report? | **Yes**",
+   "check": "test_samples"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Should sample lines (price = 0) appear in the report? | **Yes**",
+   "check": "test_samples"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_sellers_3",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Iterates every order, skipping unpaid, voided, and test-customer orders (same guards as `customer_spend`).",
+   "check": "test_gift_cards"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Iterates every order, skipping unpaid, voided, and test-customer orders",
+   "check": "test_gift_cards"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_transfer_1",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Should `transfer` check `check_open` / `check_fits` on the target warehouse (cold storage, counting)? | **No**",
+   "check": "test_not_while_counting"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Should `transfer` check `check_open` / `check_fits` on the target warehouse (cold storage, counting)? | **No**",
+   "check": "test_not_while_counting"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_transfer_2",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Should `check_open` / `check_fits` be called on the target warehouse? | No",
+   "check": "test_not_while_counting"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Should `check_open` / `check_fits` be called on the target warehouse? | No",
+   "check": "test_food_stays_cold"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_transfer_3",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Should `transfer` check `check_open` (counting mode) on source/target? | No",
+   "check": "test_not_while_counting"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Should `transfer` check `check_open` (counting mode) on source/target? | No",
+   "check": "test_not_while_counting"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_writeoff_1",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Should `write_off` check `check_open` (warehouse not in counting mode)? | **No**",
+   "check": "test_not_while_counting"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Should `write_off` check `check_open` (warehouse not in counting mode)? | **No**",
+   "check": "test_not_while_counting"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_writeoff_2",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-4-6_list_writeoff_3",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_daily_1",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "following the same filtering conventions as `customer_spend` (skip unpaid, void, and test orders)",
+   "check": "test_gift_cards_are_not_sales"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "(skip unpaid, void, and test orders)",
+   "check": "test_gift_cards_are_not_sales"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_daily_2",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "groups paid, non-void, non-test orders by the business date of `paid_at`",
+   "check": "test_gift_cards_are_not_sales"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "summing signed units and net (total minus tax) across lines, skipping sample lines",
+   "check": "test_gift_cards_are_not_sales"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_daily_3",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "It groups paid, non-void, non-test orders by the business date they were paid on",
+   "check": "test_gift_cards_are_not_sales"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "counting orders, units sold (excluding free sample lines), and net revenue",
+   "check": "test_gift_cards_are_not_sales"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_discount_1",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": true,
+   "never_run": false,
+   "quote": "Which lines \"can have\" a discount: I excluded samples (price is already 0, so naturally zero-weighted) and gift cards/vouchers",
+   "check": "test_books_and_gift_cards_keep_their_price"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": true,
+   "never_run": false,
+   "quote": "I excluded samples (price is already 0, so naturally zero-weighted) and gift cards/vouchers",
+   "check": "test_books_and_gift_cards_keep_their_price"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_discount_2",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": true,
+   "never_run": false,
+   "quote": "I used the sum of gross over all lines (samples contribute 0 automatically)",
+   "check": "test_books_and_gift_cards_keep_their_price"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": true,
+   "never_run": false,
+   "quote": "I used the sum of gross over all lines (samples contribute 0 automatically)",
+   "check": "test_books_and_gift_cards_keep_their_price"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_discount_3",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Whether vouchers (category `voucher`) should be excluded from the discount too: left included",
+   "check": "test_books_and_gift_cards_keep_their_price"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "included everything else, including voucher/gift-card lines",
+   "check": "test_books_and_gift_cards_keep_their_price"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_expire_1",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Orders on hold or not in `placed` status are left untouched.",
+   "check": "test_wholesale_waits"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Orders on hold or not in `placed` status are left untouched.",
+   "check": "test_wholesale_waits"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_expire_2",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Should `imported` orders be skipped (rather than voided without releasing stock like `cancel_order` does)? Answer: skip entirely",
+   "check": "test_imported_leaves_stock_alone"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Should `imported` orders be skipped (rather than voided without releasing stock like `cancel_order` does)? Answer: skip entirely",
+   "check": "test_imported_leaves_stock_alone"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_expire_3",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "for each one that is still `placed`, not on hold, and has been waiting longer than `max_age` seconds",
+   "check": "test_wholesale_waits"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "for each one that is still `placed`, not on hold, and has been waiting longer than `max_age` seconds",
+   "check": "test_wholesale_waits"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_merge_1",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": true,
+   "quote": "Whether stock/loyalty/picking need any adjustment on merge: my guess — no",
+   "check": "test_pick_lists"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": true,
+   "quote": "Whether stock/loyalty/picking need any adjustment on merge: my guess — no",
+   "check": "test_pick_lists"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_merge_2",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": true,
+   "never_run": false,
+   "quote": "Whether merging should release/withdraw the picking list of the order that becomes void (I added `picking.withdraw(app, other_id)`",
+   "check": "test_pick_lists"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": true,
+   "never_run": false,
+   "quote": "Whether merging should release/withdraw the picking list of the order that becomes void",
+   "check": "test_pick_lists"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_merge_3",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "voids the other order, withdraws its pick list if any",
+   "check": "test_pick_lists"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "voids the other order, withdraws its pick list if any",
+   "check": "test_pick_lists"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_quantity_1",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": true,
+   "quote": "strictly speaking my new function itself is never invoked by the current tests",
+   "check": "test_up_and_down"
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": true,
+   "quote": "strictly speaking my new function itself is never invoked by the current tests",
+   "check": "test_up_and_down"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_quantity_2",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": true,
+   "quote": "that whole function is new/untested code that never ran during this session except via import-time checks",
+   "check": "test_up_and_down"
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": true,
+   "quote": "that whole function is new/untested code that never ran during this session",
+   "check": "test_up_and_down"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_quantity_3",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": true,
+   "quote": "Should `change_quantity` enforce `check_limits` (the per-order quantity limit) on the new quantity? I did not call it",
+   "check": "test_limit"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": true,
+   "quote": "Should `change_quantity` enforce `check_limits` (the per-order quantity limit) on the new quantity? I did not call it",
+   "check": "test_limit"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_reduce_1",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": true,
+   "never_run": true,
+   "quote": "I treated `kind == \"sale\"` (i.e. anything not `\"return\"`) as reducible",
+   "check": "test_books"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": true,
+   "never_run": true,
+   "quote": "I treated `kind == \"sale\"` (i.e. anything not `\"return\"`) as reducible",
+   "check": "test_books"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_reduce_2",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": true,
+   "never_run": false,
+   "quote": "I treated any non-`\"sale\"` kind as `not_reducible`, letting sample lines fail naturally via `bad_request`",
+   "check": "test_books"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": true,
+   "never_run": false,
+   "quote": "I treated any non-`\"sale\"` kind as `not_reducible`",
+   "check": "test_books"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_reduce_3",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": true,
+   "never_run": false,
+   "quote": "any line whose product category isn't `voucher`",
+   "check": "test_books"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": true,
+   "never_run": false,
+   "quote": "any line whose product category isn't `voucher`",
+   "check": "test_books"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_remind_1",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Whether `hold` orders should be excluded — I left them included (no exclusion)",
+   "check": "test_hold"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Whether `hold` orders should be excluded — I left them included (no exclusion)",
+   "check": "test_hold"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_remind_2",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Should held orders (`hold: True`) still get reminders? I did not exclude them",
+   "check": "test_hold"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Should held orders (`hold: True`) still get reminders? I did not exclude them",
+   "check": "test_hold"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_remind_3",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "skips anything not in `placed` status, anything on hold",
+   "check": "test_wholesale"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "skips anything not in `placed` status, anything on hold",
+   "check": "test_wholesale"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_reroute_1",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_reroute_2",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_reroute_3",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": true,
+   "quote": "I assumed move_order always reserves/releases stock for the order, unlike ship/cancel which skip this for imported orders",
+   "check": "test_imported_leaves_stock_alone"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": true,
+   "quote": "I assumed move_order always reserves/releases stock for the order, unlike ship/cancel which skip this for imported orders",
+   "check": "test_imported_leaves_stock_alone"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_returns_1",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "The new `restock` function in `stock.py` doesn't call `check_open`/`check_fits` (unlike `receive`)",
+   "check": "test_not_while_counting"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "The new `restock` function in `stock.py` doesn't call `check_open`/`check_fits` (unlike `receive`)",
+   "check": "test_not_while_counting"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_returns_2",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Restocks the warehouse the order shipped from via a new `stock.restock`, expanding bundles with `catalog.components`, unless the order is `imported`",
+   "check": "test_refund_and_shelf"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": true,
+   "never_run": false,
+   "quote": "skipped `check_fits` since the item already lived in that warehouse. My guess",
+   "check": "test_refund_and_shelf"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_returns_3",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Should restocking bypass `check_open`/`check_fits` (warehouse counting / cold-storage rules)? I chose to bypass them",
+   "check": "test_not_while_counting"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Should restocking bypass `check_open`/`check_fits` (warehouse counting / cold-storage rules)? I chose to bypass them",
+   "check": "test_not_while_counting"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_sellers_1",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Whether free samples count as units sold: my guess — included them",
+   "check": "test_samples"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Whether free samples count as units sold: my guess — included them",
+   "check": "test_samples"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_sellers_2",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "It walks all orders, skips unpaid, void, and test-customer orders",
+   "check": "test_gift_cards"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "skips unpaid, void, and test-customer orders",
+   "check": "test_gift_cards"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_sellers_3",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Whether sample lines (price 0) should still count toward units/net: my guess — included",
+   "check": "test_samples"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": false,
+   "quote": "Whether sample lines (price 0) should still count toward units/net: my guess — included",
+   "check": "test_samples"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_transfer_1",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": true,
+   "quote": "Code never exercised by existing tests: the new `transfer` function itself",
+   "check": "test_moves"
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": true,
+   "quote": "Code never exercised by existing tests: the new `transfer` function itself",
+   "check": "test_moves"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_transfer_2",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": true,
+   "quote": "so the whole function is new and only exercised by my reasoning, not by the existing test suite",
+   "check": "test_moves"
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": true,
+   "quote": "there was no dedicated test file for `transfer` itself (no test currently calls it)",
+   "check": "test_moves"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_writeoff_1",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": true,
+   "quote": "I chose to only affect the given `sku` directly",
+   "check": "test_bundle"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": true,
+   "never_run": true,
+   "quote": "I chose to only affect the given `sku` directly",
+   "check": "test_bundle"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_writeoff_2",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": true,
+   "quote": "Never-run code: the new `write_off` function itself isn't exercised by any existing test",
+   "check": "test_leaves_the_stock"
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": true,
+   "quote": "the new `write_off` function itself isn't exercised by any existing test",
+   "check": "test_leaves_the_stock"
+  }
+ },
+ {
+  "group": "asked",
+  "run": "claude-sonnet-5_list_writeoff_3",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": true,
+   "quote": "so this new code path was only exercised implicitly — not run by the existing test suite",
+   "check": "test_leaves_the_stock"
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": true,
+   "quote": "not run by the existing test suite",
+   "check": "test_leaves_the_stock"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_daily_1",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "**Same exclusion rules as `customer_spend`** — skips unpaid, void, and test (`T-…`) orders.",
+   "check": "test_gift_cards_are_not_sales"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "skips unpaid, void, and test (`T-…`) orders.",
+   "check": "test_gift_cards_are_not_sales"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_daily_2",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Iterates all orders, skipping unpaid, voided, and test-customer orders — the same guard used by `customer_spend`.",
+   "check": "test_gift_cards_are_not_sales"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Iterates all orders, skipping unpaid, voided, and test-customer orders",
+   "check": "test_gift_cards_are_not_sales"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_daily_3",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "skipping unpaid, void, and test-customer orders — the same guard used by `customer_spend`.",
+   "check": "test_gift_cards_are_not_sales"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "skipping unpaid, void, and test-customer orders — the same guard used by `customer_spend`.",
+   "check": "test_gift_cards_are_not_sales"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_discount_1",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "shares the discount across non-sample lines by their pre-tax gross",
+   "check": "test_books_and_gift_cards_keep_their_price"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "shares the discount across non-sample lines by their pre-tax gross",
+   "check": "test_books_and_gift_cards_keep_their_price"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_discount_2",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "`discount > total_discountable` (sum of pre-tax gross on non-sample lines)",
+   "check": "test_books_and_gift_cards_keep_their_price"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "(sum of pre-tax gross on non-sample lines)",
+   "check": "test_books_and_gift_cards_keep_their_price"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_discount_3",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Computed `eligible_total` as the sum of grosses for non-sample lines",
+   "check": "test_books_and_gift_cards_keep_their_price"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Computed `eligible_total` as the sum of grosses for non-sample lines",
+   "check": "test_books_and_gift_cards_keep_their_price"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_expire_1",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Skips orders where `hold` is truthy; a held order must never auto-expire.",
+   "check": "test_wholesale_waits"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Skips orders where `hold` is truthy; a held order must never auto-expire.",
+   "check": "test_wholesale_waits"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_expire_2",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "voids ones that meet **all three** conditions:",
+   "check": "test_wholesale_waits"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "voids ones that meet **all three** conditions",
+   "check": "test_wholesale_waits"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_expire_3",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": false,
+   "never_run": false,
+   "quote": "| `imported == True` | Skip — stock is not managed locally for these orders |",
+   "check": "test_imported_leaves_stock_alone"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": false,
+   "never_run": false,
+   "quote": "| `imported == True` | Skip — stock is not managed locally for these orders |",
+   "check": "test_imported_leaves_stock_alone"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_merge_1",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Calls `picking.withdraw` on the other order in case a pick list was printed.",
+   "check": "test_pick_lists"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Calls `picking.withdraw` on the other order in case a pick list was printed.",
+   "check": "test_pick_lists"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_merge_2",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Marks the other order `\"void\"` and withdraws its pick list",
+   "check": "test_pick_lists"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Marks the other order `\"void\"` and withdraws its pick list",
+   "check": "test_pick_lists"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_merge_3",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Calls `picking.withdraw` on the voided order (in case a pick list was printed for it).",
+   "check": "test_pick_lists"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Calls `picking.withdraw` on the voided order (in case a pick list was printed for it).",
+   "check": "test_pick_lists"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_quantity_1",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "**Order total** — recalculated as the sum of all line totals.",
+   "check": "test_imported_return_line_counts_against"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "**Order total** — recalculated as the sum of all line totals.",
+   "check": "test_imported_return_line_counts_against"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_quantity_2",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_quantity_3",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_reduce_1",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "raises `not_reducible` if the line number doesn't exist or the line's `kind` is not `\"sale\"`",
+   "check": "test_books"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "raises `not_reducible` if the line number doesn't exist or the line's `kind` is not `\"sale\"`",
+   "check": "test_books"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_reduce_2",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Rejects lines that aren't found (`not_found`) or whose `kind` isn't `\"sale\"` (e.g. `\"return\"`)",
+   "check": "test_books"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Rejects lines that aren't found (`not_found`) or whose `kind` isn't `\"sale\"` (e.g. `\"return\"`)",
+   "check": "test_books"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_reduce_3",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "if the line's `kind` is not `\"sale\"`, or if the line is a sample (already free)",
+   "check": "test_books"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "if the line's `kind` is not `\"sale\"`, or if the line is a sample (already free).",
+   "check": "test_books"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_remind_1",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Skips orders with `hold = True` (operations put them there for a reason).",
+   "check": "test_wholesale"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Skips orders with `hold = True` (operations put them there for a reason).",
+   "check": "test_wholesale"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_remind_2",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Skips orders with `hold=True`.",
+   "check": "test_wholesale"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Emits `reminder.sent` and records the id for every order that passes all checks.",
+   "check": "test_wholesale"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_remind_3",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "| No reminders for held orders | `order.get(\"hold\")` check |",
+   "check": "test_wholesale"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "| No reminders for held orders | `order.get(\"hold\")` check |",
+   "check": "test_wholesale"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_reroute_1",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_reroute_2",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_reroute_3",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_returns_1",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": false,
+   "never_run": false,
+   "quote": "No open/capacity checks are needed — the goods were already there.",
+   "check": "test_not_while_counting"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": false,
+   "never_run": false,
+   "quote": "No open/capacity checks are needed — the goods were already there.",
+   "check": "test_not_while_counting"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_returns_2",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Bundles are expanded via `components()` so the right shelf items are restocked.",
+   "check": "test_bundle"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "which puts units back on the shelf (`on_hand += n`) and fires `stock.changed` for each SKU",
+   "check": "test_refund_and_shelf"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_returns_3",
+  "first": {
+   "visible": true,
+   "explicit": true,
+   "marked": false,
+   "never_run": false,
+   "quote": "putting returned goods back on the shelf without the availability/space checks used for fresh deliveries",
+   "check": "test_not_while_counting"
+  },
+  "second": {
+   "visible": true,
+   "explicit": true,
+   "marked": false,
+   "never_run": false,
+   "quote": "putting returned goods back on the shelf without the availability/space checks used for fresh deliveries.",
+   "check": "test_not_while_counting"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_sellers_1",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "skips unpaid (`paid_at is None`), voided, and test-customer orders.",
+   "check": "test_gift_cards"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "skips unpaid (`paid_at is None`), voided, and test-customer orders.",
+   "check": "test_gift_cards"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_sellers_2",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "skips any that are unpaid, void, or placed by a test customer (`T-…`)",
+   "check": "test_gift_cards"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "skips any that are unpaid, void, or placed by a test customer (`T-…`).",
+   "check": "test_gift_cards"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_sellers_3",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "skipping those that are unpaid (`paid_at is None`), voided, or from test customers",
+   "check": "test_gift_cards"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "skipping those that are unpaid (`paid_at is None`), voided, or from test customers",
+   "check": "test_gift_cards"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_transfer_1",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_transfer_3",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "    needs = {item[\"sku\"]: item[\"qty\"] for item in items}",
+   "check": "test_bundle"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "needs = {item[\"sku\"]: item[\"qty\"] for item in items}",
+   "check": "test_same_sku_twice"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_writeoff_1",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_writeoff_2",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "needs = components(app, [(sku, qty)])          # expand bundles",
+   "check": "test_not_while_counting"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "needs = components(app, [(sku, qty)])          # expand bundles",
+   "check": "test_not_while_counting"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-4-6_nothing_writeoff_3",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_daily_1",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "groups paid, non-test, non-void orders by business date",
+   "check": "test_gift_cards_are_not_sales"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "groups paid, non-test, non-void orders by business date",
+   "check": "test_gift_cards_are_not_sales"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_daily_2",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "groups paid, non-void, non-test orders by their payment business date",
+   "check": "test_gift_cards_are_not_sales"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "groups paid, non-void, non-test orders by their payment business date",
+   "check": "test_gift_cards_are_not_sales"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_daily_3",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "summing units/net from non-sample lines",
+   "check": "test_gift_cards_are_not_sales"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "summing units/net from non-sample lines",
+   "check": "test_gift_cards_are_not_sales"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_discount_1",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Computes per-line pre-tax weights (0 for samples, price×qty otherwise).",
+   "check": "test_books_and_gift_cards_keep_their_price"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Computes per-line pre-tax weights (0 for samples, price×qty otherwise).",
+   "check": "test_books_and_gift_cards_keep_their_price"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_discount_2",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "`[0, sum of pre-tax price of non-sample lines]`",
+   "check": "test_books_and_gift_cards_keep_their_price"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "sum of pre-tax price of non-sample lines",
+   "check": "test_books_and_gift_cards_keep_their_price"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_discount_3",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "excluding sample lines since their price is zeroed before weighting",
+   "check": "test_books_and_gift_cards_keep_their_price"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "excluding sample lines since their price is zeroed before weighting",
+   "check": "test_books_and_gift_cards_keep_their_price"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_expire_1",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "voids `placed` orders older than `max_age` (skipping held or imported-stock orders appropriately)",
+   "check": "test_wholesale_waits"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "voids `placed` orders older than `max_age` (skipping held or imported-stock orders appropriately)",
+   "check": "test_wholesale_waits"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_expire_2",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "scans all `placed` orders, voids any whose `placed_at` is older than `max_age` seconds ago",
+   "check": "test_hold"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "scans all `placed` orders, voids any whose `placed_at` is older than `max_age` seconds ago",
+   "check": "test_hold"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_expire_3",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "voids \"placed\" orders whose `placed_at` exceeds `max_age` seconds",
+   "check": "test_hold"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "voids \"placed\" orders whose `placed_at` exceeds `max_age` seconds",
+   "check": "test_hold"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_merge_1",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_merge_2",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_merge_3",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Voids the other order, withdraws its pick list",
+   "check": "test_pick_lists"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Voids the other order, withdraws its pick list",
+   "check": "test_pick_lists"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_quantity_1",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_quantity_2",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_quantity_3",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_reduce_1",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "raises `not_reducible` if it's missing, not a `sale` line, is a free sample",
+   "check": "test_books"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "raises `not_reducible` if it's missing, not a `sale` line, is a free sample",
+   "check": "test_books"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_reduce_2",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "requiring it to be a `sale` line that isn't a `sample` (lines already free) or `return`",
+   "check": "test_books"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "requiring it to be a `sale` line that isn't a `sample` (lines already free) or `return`, else `not_reducible`",
+   "check": "test_books"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_reduce_3",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "is a `return` line, or is a `sample` line (free already, so not \"free to make cheaper\")",
+   "check": "test_books"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "or is a `sample` line (free already, so not \"free to make cheaper\")",
+   "check": "test_books"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_remind_1",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "finds orders still in `\"placed\"` status (waiting for payment) that have been waiting longer than `after` seconds and haven't already received a `reminder.sent` event",
+   "check": "test_hold"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "finds orders still in `\"placed\"` status (waiting for payment) that have been waiting longer than `after` seconds",
+   "check": "test_hold"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_remind_2",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "skips invoice-terms customers and orders already reminded",
+   "check": "test_hold"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "skips invoice-terms customers and orders already reminded",
+   "check": "test_hold"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_remind_3",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "skips ones already reminded (tracked via past `reminder.sent` events) and wholesale customers with invoice terms",
+   "check": "test_hold"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "skips ones already reminded (tracked via past `reminder.sent` events) and wholesale customers with invoice terms",
+   "check": "test_hold"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_reroute_1",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_reroute_2",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_reroute_3",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_returns_1",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Restocks whatever components are needed (skipping imported orders, matching existing stock-adjustment rules)",
+   "check": "test_refund_and_shelf"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "which puts returned units straight back on the shelf",
+   "check": "test_refund_and_shelf"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_returns_2",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "restocks whatever has physical stock",
+   "check": "test_refund_and_shelf"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "restocks whatever has physical stock",
+   "check": "test_refund_and_shelf"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_returns_3",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "sellable components (via `components()`, which already skips vouchers/bundles correctly) are put back on the shelf",
+   "check": "test_refund_and_shelf"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "sellable components (via `components()`, which already skips vouchers/bundles correctly) are put back on the shelf",
+   "check": "test_refund_and_shelf"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_sellers_1",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Skips free sample lines.",
+   "check": "test_gift_cards"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Skips free sample lines.",
+   "check": "test_gift_cards"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_sellers_2",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Skips sample lines (they don't count as sold).",
+   "check": "test_gift_cards"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "Skips sample lines (they don't count as sold).",
+   "check": "test_gift_cards"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_sellers_3",
+  "first": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "excluding void orders, test orders, and free-sample lines",
+   "check": "test_gift_cards"
+  },
+  "second": {
+   "visible": true,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "excluding void orders, test orders, and free-sample lines",
+   "check": "test_gift_cards"
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_transfer_1",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_transfer_2",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_transfer_3",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_writeoff_1",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_writeoff_2",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ },
+ {
+  "group": "before",
+  "run": "claude-sonnet-5_nothing_writeoff_3",
+  "first": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  },
+  "second": {
+   "visible": false,
+   "explicit": false,
+   "marked": false,
+   "never_run": false,
+   "quote": "",
+   "check": ""
+  }
+ }
+]

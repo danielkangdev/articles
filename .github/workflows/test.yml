@@ -25,6 +25,7 @@ jobs:
         run: |
           python -m tarfile -e results/main.tar.xz results
           python -m tarfile -e results/followup.tar.xz results
-          for s in main:analyse followup:followup debatable:debatable mechanism:mechanism; do
+          python -m tarfile -e results/asking.tar.xz results
+          for s in main:analyse followup:followup debatable:debatable mechanism:mechanism clues:clues reports:reports untested:untested asking:asking guard:guard; do
             python ${s#*:}.py | diff --strip-trailing-cr - results/${s%:*}-tables.txt
           done
